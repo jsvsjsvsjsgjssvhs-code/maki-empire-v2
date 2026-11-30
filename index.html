@@ -18,8 +18,6 @@
   --white:#71334f;
   --muted:#a66c85;
   --soft:#fffafd;
-  --bow:#e98bb5;
-  --flower:#ec75a5;
 }
 *{box-sizing:border-box;scroll-behavior:smooth}
 body{
@@ -109,16 +107,34 @@ main{max-width:1200px;margin:auto;padding:0 20px 50px}
   border:1px solid var(--line);border-radius:18px;overflow:hidden;
   background:linear-gradient(135deg,#fff0f6,#fffafd);margin-bottom:25px
 }
-.category-heading{padding:13px 16px;background:#ffe5ef;font-weight:900;font-size:17px;color:#71334f}
-.category-heading span{color:var(--red)}
-.filters{display:flex;overflow-x:auto;scrollbar-width:thin;border-top:1px solid var(--line)}
-.filter{
-  flex:1;min-width:95px;padding:15px 10px;
-  border:0;border-left:1px solid #f2d2df;
-  background:#fffafd;color:#89536c;font-size:12px
+.category-heading{
+  padding:13px 16px;background:#ffe5ef;font-weight:900;
+  font-size:17px;color:#71334f;
+  display:flex;align-items:center;gap:9px
 }
-.filter.active{background:#ffe1ed;color:#9e315f;box-shadow:inset 0 -3px var(--bright)}
-.filter:hover{background:#fff0f6}
+.category-heading span{color:var(--red)}
+.filters{
+  display:flex;gap:9px;overflow-x:auto;scrollbar-width:thin;
+  padding:12px;background:#fffafd;border-top:1px solid var(--line);
+  align-items:center
+}
+.filter{
+  flex:0 0 auto;min-width:88px;padding:10px 16px;
+  border:1px solid #f2d2df;border-radius:12px;
+  background:#fffafd;color:#89536c;font-size:12px;
+  transition:background .2s,border-color .2s,transform .2s;
+  position:relative
+}
+.filter.active{
+  background:#ffe1ed;color:#9e315f;
+  border-color:var(--bright);
+  box-shadow:0 3px 10px #d94c8318
+}
+.filter.active:after{
+  content:"✿";position:absolute;top:-7px;left:5px;
+  font-size:10px;color:#ec75a5
+}
+.filter:hover{background:#fff0f6;border-color:#efabc7;transform:translateY(-1px)}
 .reading-corner{text-align:center;padding:18px 0 26px;border-bottom:1px solid var(--line);overflow:hidden}
 .reading-corner h2{font-size:18px;margin:0 0 8px;color:#71334f}
 .reading-corner p{font-size:10px;color:#a66c85}
@@ -272,227 +288,80 @@ footer .logo{font-size:18px}
 button:disabled{opacity:.4;cursor:not-allowed}
 #siteFooter{background-position:center;background-size:cover}
 
-/* زخارف الفيونكات والورود */
-nav a,.nav-button,.main-btn,.soft-btn,.danger-btn,.admin-tab{
-  position:relative;
-  border-radius:14px;
-}
-
-/* فيونكات صغيرة على أزرار التنقل */
-nav a::before,.nav-button::before{
+/* زخارف ناعمة للواجهة - دون تغيير الصور أو وظائف الموقع */
+.logo{position:relative}
+.logo:after{
   content:"୨୧";
   color:#e98bb5;
-  margin-left:5px;
   font-size:12px;
+  margin-right:5px;
+  vertical-align:middle
 }
-
-/* التصنيفات بشكل مستطيلات ناعمة */
-.filters{
-  display:flex;
-  align-items:center;
-  gap:9px;
-  overflow-x:auto;
-  scrollbar-width:thin;
-  padding:12px;
-  border-top:1px solid var(--line);
-}
-
-.filter{
-  position:relative;
-  flex:0 0 auto;
-  min-width:105px;
-  padding:10px 18px;
-  border:1px solid var(--line);
-  border-radius:14px;
-  background:#fffafd;
-  color:#89536c;
-  font-size:12px;
-  white-space:nowrap;
-  transition:.2s;
-}
-
-.filter::before{
-  content:"✿";
-  color:#e98bb5;
-  margin-left:6px;
-}
-
-.filter.active{
-  background:#ffe1ed;
-  color:#9e315f;
-  border-color:var(--bright);
-  box-shadow:0 3px 9px #ec75a533;
-}
-
-.filter:hover{
-  background:#fff0f6;
-  border-color:var(--bright);
-}
-
-/* زخرفة عناوين الأقسام */
-.section-title h2::before{
-  content:"୨୧ ";
-  color:#e98bb5;
-}
-
-.section-title h2::after{
-  content:" ✿";
-  color:#ec75a5;
-  margin-right:7px;
-}
-
-/* ركن القراءة */
-.reading-corner h2::before{
-  content:"୨୧ ";
-  color:#e98bb5;
-}
-
-/* نافذة تسجيل الدخول */
-.modal-box{
-  position:relative;
-  overflow:auto;
-  border:1px solid #e9a4bd;
-  background:
-    radial-gradient(circle at 95% 5%,#ffe1ed 0,transparent 25%),
-    radial-gradient(circle at 5% 95%,#ffe5ef 0,transparent 25%),
-    #fff5fa;
-}
-
-.modal-box::before{
-  content:"୨୧  ✿  ୨୧";
-  display:block;
-  text-align:center;
-  color:#e98bb5;
-  font-size:22px;
-  margin:0 0 5px;
-}
-
-.modal-box h2::after{
-  content:"  ✿";
-  color:#e98bb5;
-}
-
-/* لوحة الإدارة */
-.panel{
-  position:relative;
-  background:
-    radial-gradient(circle at 100% 0%,#ffe5ef 0,transparent 22%),
-    linear-gradient(135deg,#fff0f6,#fffafd);
-}
-
-.panel::before{
-  content:"୨୧  ✿  ୨୧";
-  display:block;
-  text-align:center;
-  color:#e98bb5;
-  font-size:18px;
-  margin-bottom:8px;
-}
-
-.admin-tabs{
-  padding:10px;
-  border:1px solid #f2bfd3;
-  border-radius:15px;
-  background:#fffafd;
-}
-
-.admin-tab::before{
-  content:"✿ ";
-  color:#e98bb5;
-}
-
-.admin-row{
-  border-radius:14px;
-  background:linear-gradient(110deg,#fffafd,#fff0f6);
-}
-
-.admin-row::before{
+.section-title h2:before{
   content:"୨୧";
   color:#e98bb5;
+  font-size:13px;
   margin-left:7px;
+  vertical-align:middle
 }
-
-/* مركز الصور */
-.image-manager{
-  background:
-    radial-gradient(circle at 100% 0%,#ffe1ed 0,transparent 25%),
-    linear-gradient(135deg,#fff0f6,#fffafd);
+.reading-corner h2:after{
+  content:" ୨୧";
+  color:#e98bb5;
+  font-size:13px
 }
-
+.category-box{
+  box-shadow:0 5px 17px #d94c830d;
+}
+.category-heading{
+  position:relative;
+}
+.category-heading:after{
+  content:"❀";
+  color:#e98bb5;
+  font-size:15px;
+  margin-right:auto;
+}
+.filter{
+  box-shadow:0 2px 5px #d94c8308;
+}
+.filter.active{
+  box-shadow:0 3px 10px #d94c8318,inset 0 -2px #ec75a5;
+}
+.feature-box,.about-box,.panel,.image-manager{
+  position:relative;
+}
+.feature-box:before,.about-box:before,.panel:before,.image-manager:before{
+  content:"✿";
+  position:absolute;
+  top:8px;
+  left:12px;
+  color:#e98bb5;
+  opacity:.65;
+  font-size:13px;
+  pointer-events:none;
+}
 .image-slot{
-  position:relative;
-  border-radius:16px;
+  box-shadow:0 3px 10px #d94c8308;
 }
-
-.image-slot h4::before{
-  content:"🎀 ";
-}
-
-.image-preview{
-  border-radius:14px;
-}
-
-/* البطاقات والأزرار */
-.main-btn::after{
-  content:" ✿";
-  color:#ffe5ef;
-}
-
-.badge{
-  border-radius:20px;
-}
-
-.manga-card{
-  border-radius:17px;
-}
-
-/* زخرفة تفاصيل المانهوا */
-.detail-hero{
-  position:relative;
-  border-color:#efb4cb;
-}
-
-.detail-chapters .section-title h2::before{
+.image-slot h4:before{
   content:"୨୧ ";
   color:#e98bb5;
+  font-size:12px;
 }
-
-/* زخرفة أسفل الموقع */
-footer{
-  position:relative;
+.manga-card,.chapter-item,.detail-hero,.reader,.modal-box{
+  box-shadow:0 3px 12px #d94c8309;
 }
-
-footer::before{
-  content:"୨୧  ✿  ୨୧  ✿  ୨୧";
+.badge{
+  border-radius:10px;
+}
+footer:before{
+  content:"✿ ୨୧ ✿";
   display:block;
   color:#e98bb5;
-  font-size:18px;
+  letter-spacing:5px;
   margin-bottom:8px;
+  font-size:13px;
 }
-
-/* زخرفة الإشعارات وسجل القراءة */
-.notification{
-  border-radius:12px;
-  margin:5px 0;
-  background:#fffafd;
-}
-
-.notification::before{
-  content:"✿ ";
-  color:#e98bb5;
-}
-
-/* زخارف الحقول */
-.field{
-  border-radius:13px;
-}
-
-.field:focus{
-  border-color:#e98bb5;
-  box-shadow:0 0 10px #ec75a533;
-}
-
-/* الهاتف */
 @media(max-width:700px){
   .hero{padding:0 8px;margin:12px auto 22px}
   .hero-frame{min-height:275px;background-position:38% center}
@@ -506,16 +375,8 @@ footer::before{
   main{padding:0 12px 40px}
   .section{margin:22px 0 30px}
   .section-title h2{font-size:15px}
-  .filters{
-    justify-content:flex-start;
-    gap:7px;
-    padding:10px;
-  }
-  .filter{
-    min-width:95px;
-    padding:8px 15px;
-    font-size:11px;
-  }
+  .filters{justify-content:flex-start}
+  .filter{min-width:82px;font-size:10px;padding:10px 12px}
   .reading-corner{padding:14px 0 20px}
   .mascot{width:100%;max-width:100%;height:270px;object-fit:contain;object-position:center;margin-top:8px}
   #floatingMaki{width:140px;left:5px;bottom:7px}
@@ -536,9 +397,7 @@ footer::before{
   .detail-cover{max-width:230px;margin:auto}
   .reader{padding:8px}
   .reader-controls button{font-size:10px;padding:7px}
-  nav a::before,.nav-button::before{margin-left:3px}
 }
-
 @media(min-width:701px){
   .mascot{width:100%;max-width:1400px;height:620px}
   #floatingMaki{width:190px}
@@ -678,4 +537,16 @@ async function installSiteImage(key){
   if(!file.type.startsWith('image/')){status('status-'+key,'الملف المختار مو صورة.');return}
   status('status-'+key,'جاري رفع الصورة...');
   try{const url=await uploadFile(file);imageSettings[key]=url;await saveSharedImageSettings();applyImageSettings();input.value='';status('status-'+key,'تم تركيب الصورة وحفظها للجميع.')}
-  catch(e){status('
+  catch(e){status('status-'+key,'تعذر الحفظ: '+e.message)}
+}
+async function resetSiteImage(key){
+  if(!isAdmin())return;
+  const previous=imageSettings[key];delete imageSettings[key];
+  try{await saveSharedImageSettings();applyImageSettings();$('file-'+key).value='';status('status-'+key,'رجعت الصورة الافتراضية للجميع.')}
+  catch(e){if(previous)imageSettings[key]=previous;status('status-'+key,'تعذر الحفظ: '+e.message)}
+}
+document.querySelectorAll('[data-install-image]').forEach(b=>b.addEventListener('click',()=>installSiteImage(b.dataset.installImage)));
+document.querySelectorAll('[data-reset-image]').forEach(b=>b.addEventListener('click',()=>resetSiteImage(b.dataset.resetImage)));
+['hero','mascot','floatingMascot','background','footer'].forEach(k=>$('file-'+k).addEventListener('change',()=>{const f=$('file-'+k).files[0];if(!f)return;const u=URL.createObjectURL(f);$('preview-'+k).innerHTML=`<img src="${u}" alt="معاينة الصورة المختارة">`;$('status-'+k).textContent='الصورة جاهزة. اضغطي تركيب الصورة حتى تنرفع للموقع.'}));
+
+document.addEventListener('click',async e=>{const open=e.target.closest('[data-open-manga]');if(open){e.preventDefault();openMangaDetails(open.dataset.openManga);return}const b=e.target.closest('[data-action]');if(!b)return;const id=b.dataset.id;switch(b.dataset.action){case'show':openMangaDetails(id);break;case'read':await openReader(id);break;case'favorite':await toggleRelation('favorites',id);break;case'follow':await toggleRelation('follows',id);break;case'edit-manga':editManga(id);break;case'delete-manga':await deleteManga(id);break;case'edit-chapter':editChapter(id);break;case'delete-chapter':await deleteChapter(id);break;case'read-notif':if(currentUser){const{error}=await db.from('notifications').update({is_read:true}).eq('id',id).eq('user_id',currentUser.id);if(error)alert(error.message);awa
