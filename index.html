@@ -121,9 +121,9 @@ main{max-width:1200px;margin:auto;padding:0 20px 50px}
 .reading-corner h2{font-size:18px;margin:0 0 8px;color:#71334f}
 .reading-corner p{font-size:10px;color:#a66c85}
 .mascot{
-  width:100%;max-width:1400px;height:620px;object-fit:cover;
-  object-position:center 42%;display:block;margin:16px auto 0;
-  filter:drop-shadow(0 0 22px #d94c832c)
+  width:100%;max-width:1400px;height:auto;max-height:620px;
+  object-fit:contain;object-position:center;display:block;
+  margin:16px auto 0;filter:drop-shadow(0 0 22px #d94c832c)
 }
 #floatingMaki{
   position:fixed;left:18px;bottom:12px;z-index:25;width:155px;
@@ -269,6 +269,102 @@ footer .logo{font-size:18px}
 .merge-note{font-size:11px;color:#a66c85;line-height:1.8}
 button:disabled{opacity:.4;cursor:not-allowed}
 #siteFooter{background-position:center;background-size:cover}
+
+/* زخارف إضافية للواجهة */
+.logo{position:relative}
+.logo:before{content:"✿";color:#e875a2;font-size:13px;margin-left:7px}
+.logo:after{content:"୨୧";color:#e875a2;font-size:13px;margin-right:7px}
+nav a,nav .nav-button{box-shadow:0 2px 7px #d94c8310}
+nav a:hover,nav .nav-button:hover{transform:translateY(-2px)}
+.hero-frame{box-shadow:0 8px 25px #d94c8315}
+.hero-content:before{
+  content:"୨୧  ✿";display:block;color:#d94c83;
+  font-size:17px;letter-spacing:5px;margin-bottom:5px
+}
+.main-btn,.soft-btn,.danger-btn{transition:transform .2s,box-shadow .2s,background .2s}
+.main-btn:hover,.soft-btn:hover,.danger-btn:hover{transform:translateY(-2px);box-shadow:0 5px 13px #d94c8320}
+.section-title h2{position:relative}
+.section-title h2:before{content:"🌸";font-size:12px;margin-left:7px}
+.category-box{box-shadow:0 5px 17px #d94c8310}
+.category-heading{
+  position:relative;text-align:center;
+  background:linear-gradient(90deg,#ffeaf2,#ffdfeb,#ffeaf2)
+}
+.category-heading:after{
+  content:"✧  🎀  ✧";display:block;color:#d4779c;
+  font-size:12px;letter-spacing:5px;margin-top:2px
+}
+.filters{gap:5px;padding:9px;background:#fff8fb}
+.filter{
+  flex:0 0 auto;min-width:88px;padding:9px 13px;
+  border:1px solid #f2bfd3;border-radius:22px;
+  background:#fffafd;color:#89536c;
+  transition:.2s;box-shadow:0 2px 5px #d94c830a
+}
+.filter.active{
+  background:linear-gradient(135deg,#ffe0ec,#ffd2e3);
+  color:#9e315f;border-color:#e875a2;
+  box-shadow:0 3px 9px #d94c8322,inset 0 -2px #e875a2
+}
+.filter:hover{background:#ffeaf2;border-color:#e875a2;transform:translateY(-2px)}
+.reading-corner{position:relative}
+.reading-corner:before{
+  content:"✿ ୨୧ ✿";display:block;color:#e875a2;
+  font-size:15px;letter-spacing:7px;margin-bottom:7px
+}
+.reading-corner:after{
+  content:"🎀";display:block;color:#e875a2;
+  font-size:16px;margin-top:12px
+}
+.manga-card{box-shadow:0 3px 12px #d94c830b}
+.badge{background:linear-gradient(135deg,#fff0f6,#ffe1ed)}
+.feature-box,.about-box,.panel,.image-manager{position:relative;box-shadow:0 5px 17px #d94c8310}
+.feature-box:before,.about-box:before{
+  content:"୨୧ ✿";position:absolute;top:9px;left:13px;
+  color:#e875a2;font-size:14px;pointer-events:none
+}
+.panel>.admin-tabs{padding:8px;background:#fff8fb;border:1px solid #f2bfd3;border-radius:14px}
+.admin-tab{
+  border-radius:22px!important;
+  background:linear-gradient(135deg,#fffafd,#fff0f6)!important;
+  border:1px solid #f2bfd3!important;
+  padding:9px 15px!important
+}
+.admin-tab.active{
+  background:linear-gradient(135deg,#ffe0ec,#ffd2e3)!important;
+  border-color:#e875a2!important;
+  box-shadow:0 3px 10px #d94c8320
+}
+.admin-pane>h3,.panel h3,.image-manager h3{
+  position:relative;padding-bottom:8px;border-bottom:1px dashed #efb5cc
+}
+.admin-pane>h3:after,.panel h3:after,.image-manager h3:after{
+  content:"  ✿ ୨୧";color:#e875a2;font-size:12px
+}
+.admin-row{transition:.2s}
+.admin-row:hover{border-color:#e875a2;background:#fff5fa;box-shadow:0 3px 10px #d94c8310}
+.image-slot{transition:.2s}
+.image-slot:hover{border-color:#e875a2;box-shadow:0 4px 12px #d94c8310}
+.image-slot h4:before{content:"🎀 ";font-size:11px}
+.modal-box{position:relative;box-shadow:0 10px 35px #a8325b30}
+.modal-box:before{
+  content:"✿ ୨୧ ✿";display:block;text-align:center;
+  color:#e875a2;font-size:16px;letter-spacing:5px;margin-bottom:5px
+}
+.modal-box h2{text-align:center}
+.field{transition:.2s}
+.field:focus{background:#fff}
+.account-tools button{border-radius:20px}
+footer{position:relative}
+footer:before{
+  content:"✿ ୨୧ 🎀 ୨୧ ✿";display:block;
+  color:#e875a2;font-size:15px;letter-spacing:5px;margin-bottom:9px
+}
+.maki-bubble{animation:bubbleGlow 3s ease-in-out infinite}
+@keyframes bubbleGlow{
+  0%,100%{box-shadow:0 0 10px #d94c831c}
+  50%{box-shadow:0 0 18px #d94c8340}
+}
 @media(max-width:700px){
   .hero{padding:0 8px;margin:12px auto 22px}
   .hero-frame{min-height:275px;background-position:38% center}
@@ -283,9 +379,9 @@ button:disabled{opacity:.4;cursor:not-allowed}
   .section{margin:22px 0 30px}
   .section-title h2{font-size:15px}
   .filters{justify-content:flex-start}
-  .filter{min-width:16.6%;font-size:10px;padding:13px 7px}
+  .filter{min-width:78px;font-size:10px;padding:9px 11px}
   .reading-corner{padding:14px 0 20px}
-  .mascot{width:100%;max-width:100%;height:270px;object-fit:contain;object-position:center;margin-top:8px}
+  .mascot{width:100%;max-width:100%;height:auto;max-height:300px;object-fit:contain;object-position:center;margin-top:8px}
   #floatingMaki{width:140px;left:5px;bottom:7px}
   #floatingMakiImage{width:132px;height:158px}
   .maki-bubble{font-size:9px;padding:6px 7px;border-radius:10px}
@@ -304,9 +400,13 @@ button:disabled{opacity:.4;cursor:not-allowed}
   .detail-cover{max-width:230px;margin:auto}
   .reader{padding:8px}
   .reader-controls button{font-size:10px;padding:7px}
+  .category-heading{font-size:15px}
+  .panel{padding:13px}
+  .admin-tabs{gap:6px}
+  .admin-tab{font-size:10px!important;padding:8px 10px!important}
 }
 @media(min-width:701px){
-  .mascot{width:100%;max-width:1400px;height:620px}
+  .mascot{width:100%;max-width:1400px;height:auto;max-height:620px;object-fit:contain}
   #floatingMaki{width:190px}
   #floatingMakiImage{width:180px;height:215px}
   .maki-bubble{font-size:13px}
@@ -356,7 +456,7 @@ button:disabled{opacity:.4;cursor:not-allowed}
 <script>
 'use strict';
 const SUPABASE_URL='https://iikzgiainkyhmrkalhey.supabase.co';
-const SUPABASE_KEY='sb_publishable_Vf_1I5n_C01aJev3jzQMaQ_8cnsUxRK';
+const SUPABASE_KEY='sb_publishable_Vf_1I5N_C01aJev3jzQMaQ_8cnsUxRK';
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY),BUCKET='manhwa-images';
 const $=id=>document.getElementById(id),safe=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let manga=[],chapters=[],currentUser=null,filter='الكل',editingManga=null,editingChapter=null,currentChapter=null,detailsManga=null,mergedFiles=[];
@@ -418,10 +518,13 @@ function applyImageSettings(){
   const pinkOverlay='linear-gradient(90deg,rgba(255,245,250,.02),rgba(255,245,250,.2) 42%,rgba(255,245,250,.85) 100%),linear-gradient(0deg,rgba(255,245,250,.35),transparent 70%)';
   hero.style.backgroundImage=imageSettings.hero?`${pinkOverlay},url("${imageSettings.hero}"),radial-gradient(ellipse at 35% 30%,#f7bfd5,#fff0f6 70%)`:'';
   mascot.style.display='block';floating.style.display='block';
+  mascot.style.visibility='visible';floating.style.visibility='visible';
   mascot.src=imageSettings.mascot||imageDefaults.mascot;
   floating.src=imageSettings.floatingMascot||imageDefaults.floatingMascot;
-  mascot.onerror=()=>{mascot.style.visibility='hidden';console.warn('تعذر تحميل صورة ركن القراءة:',mascot.src)};
-  floating.onerror=()=>{floating.style.visibility='hidden';console.warn('تعذر تحميل صورة ماكي العائمة:',floating.src)};
+
+  /* لا نخفي الشخصية عند فشل التحميل؛ تبقى مساحة الصورة ظاهرة حتى يتم إصلاح مسارها */
+  mascot.onerror=()=>{mascot.style.visibility='visible';console.warn('تعذر تحميل صورة ركن القراءة. تأكدي من وجود الملف أو ركّبي الصورة من مركز الصور:',mascot.src)};
+  floating.onerror=()=>{floating.style.visibility='visible';console.warn('تعذر تحميل صورة ماكي العائمة. تأكدي من وجود الملف أو ركّبي الصورة من مركز الصور:',floating.src)};
   mascot.onload=()=>mascot.style.visibility='visible';
   floating.onload=()=>floating.style.visibility='visible';
   document.body.style.backgroundImage=imageSettings.background?`linear-gradient(#fff5fae8,#fff5fae8),url("${imageSettings.background}")`:'';
@@ -434,36 +537,4 @@ function applyImageSettings(){
 }
 function updateImagePreviews(){['hero','mascot','floatingMascot','background','footer'].forEach(k=>{const p=$('preview-'+k);if(!p)return;const url=imageSettings[k]||imageDefaults[k];p.innerHTML=url?`<img src="${safe(url)}" alt="معاينة الصورة">`:'ماكو صورة مخصصة حالياً'})}
 async function saveSharedImageSettings(){
-  const {error}=await db.from('site_settings').upsert({key:IMAGE_SETTINGS_KEY,value:imageSettings,updated_at:new Date().toISOString()},{onConflict:'key'});
-  if(error)throw error;
-}
-async function installSiteImage(key){
-  if(!isAdmin())return status('status-'+key,'ما عندج صلاحية الإدارة.');
-  const input=$('file-'+key),file=input.files[0];
-  if(!file){status('status-'+key,'اختاري صورة من جهازج أولاً.');return}
-  if(!file.type.startsWith('image/')){status('status-'+key,'الملف المختار مو صورة.');return}
-  status('status-'+key,'جاري رفع الصورة...');
-  try{const url=await uploadFile(file);imageSettings[key]=url;await saveSharedImageSettings();applyImageSettings();input.value='';status('status-'+key,'تم تركيب الصورة وحفظها للجميع.')}
-  catch(e){status('status-'+key,'تعذر الحفظ: '+e.message)}
-}
-async function resetSiteImage(key){
-  if(!isAdmin())return;
-  const previous=imageSettings[key];delete imageSettings[key];
-  try{await saveSharedImageSettings();applyImageSettings();$('file-'+key).value='';status('status-'+key,'رجعت الصورة الافتراضية للجميع.')}
-  catch(e){if(previous)imageSettings[key]=previous;status('status-'+key,'تعذر الحفظ: '+e.message)}
-}
-document.querySelectorAll('[data-install-image]').forEach(b=>b.addEventListener('click',()=>installSiteImage(b.dataset.installImage)));
-document.querySelectorAll('[data-reset-image]').forEach(b=>b.addEventListener('click',()=>resetSiteImage(b.dataset.resetImage)));
-['hero','mascot','floatingMascot','background','footer'].forEach(k=>$('file-'+k).addEventListener('change',()=>{const f=$('file-'+k).files[0];if(!f)return;const u=URL.createObjectURL(f);$('preview-'+k).innerHTML=`<img src="${u}" alt="معاينة الصورة المختارة">`;$('status-'+k).textContent='الصورة جاهزة. اضغطي تركيب الصورة حتى تنرفع للموقع.'}));
-
-document.addEventListener('click',async e=>{const open=e.target.closest('[data-open-manga]');if(open){e.preventDefault();openMangaDetails(open.dataset.openManga);return}const b=e.target.closest('[data-action]');if(!b)return;const id=b.dataset.id;switch(b.dataset.action){case'show':openMangaDetails(id);break;case'read':await openReader(id);break;case'favorite':await toggleRelation('favorites',id);break;case'follow':await toggleRelation('follows',id);break;case'edit-manga':editManga(id);break;case'delete-manga':await deleteManga(id);break;case'edit-chapter':editChapter(id);break;case'delete-chapter':await deleteChapter(id);break;case'read-notif':if(currentUser){const{error}=await db.from('notifications').update({is_read:true}).eq('id',id).eq('user_id',currentUser.id);if(error)alert(error.message);await loadNotifications()}break}});
-$('searchInput').addEventListener('input',renderManga);document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.filter;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));renderManga()}));
-document.querySelectorAll('[data-admin-tab]').forEach(b=>b.addEventListener('click',()=>showAdminTab(b.dataset.adminTab)));
-$('signInBtn').onclick=signIn;$('signUpBtn').onclick=signUp;$('signOutBtn').onclick=signOut;$('closeAccount').onclick=closeAccount;$('refreshAccount').onclick=refreshPersonal;$('saveMangaBtn').onclick=saveManga;$('saveChapterBtn').onclick=saveChapter;$('cancelMangaEdit').onclick=resetMangaForm;$('cancelChapterEdit').onclick=resetChapterForm;$('closeReader').onclick=closeReader;$('mergeUploadBtn').onclick=mergeSelectedImages;$('backToLibrary').onclick=backToLibrary;
-$('accountModal').addEventListener('click',e=>{if(e.target===$('accountModal'))closeAccount()});
-db.auth.onAuthStateChange((_event,session)=>{currentUser=session?.user||null;updateAccountUI();if(currentUser)setTimeout(refreshPersonal,0)});
-async function start(){await readImageSettings();applyImageSettings();await loadUser();await Promise.all([loadManga(),loadChapters()]);await refreshPersonal();applyImageSettings()}
-start();
-</script>
-</body>
-</html>
+  const {error}=await db.from('site_settings').upsert({key:IMAGE_SETTINGS_KEY,value:imageSettings,updated_at:new Date().toISOStrin
