@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -385,136 +384,7 @@ function chapterNumber(c){const n=String(c).match(/\d+(?:\.\d+)?/);return n?Numb
 function backToLibrary(){$('mangaDetails').hidden=true;$('library').hidden=false;$('updates').hidden=false;$('featuredGrid').parentElement.hidden=false;$('library').scrollIntoView({behavior:'smooth'})}
 function fillMangaSelect(){$('chapterManga').innerHTML=manga.map(m=>`<option value="${safe(m.id)}">${safe(m.title)}</option>`).join('')}
 function renderAdminLists(){if(!isAdmin())return;$('adminMangaList').innerHTML=manga.map(m=>`<div class="admin-row"><span>${safe(m.title)}</span><span><button class="soft-btn" data-action="edit-manga" data-id="${safe(m.id)}">تعديل</button><button class="danger-btn" data-action="delete-manga" data-id="${safe(m.id)}">حذف</button></span></div>`).join('')||'<div class="empty">لا توجد مانهوا.</div>';$('adminChapterList').innerHTML=chapters.map(c=>`<div class="admin-row"><span>${safe(c.title)}</span><span><button class="soft-btn" data-action="edit-chapter" data-id="${safe(c.id)}">تعديل</button><button class="danger-btn" data-action="delete-chapter" data-id="${safe(c.id)}">حذف</button></span></div>`).join('')||'<div class="empty">لا توجد فصول.</div>'}
-
-/* تحسين وضوح الصور وتقليل الغوش قبل الرفع */
-async function enhanceImageForUpload(file){
-  if(!file || !file.type?.startsWith('image/')) return file;
-
-  const mime=file.type.toLowerCase();
-  if(!['image/png','image/webp','image/jpeg'].includes(mime)) return file;
-
-  let bitmap;
-
-  try{
-    bitmap=await createImageBitmap(file);
-
-    const width=bitmap.width;
-    const height=bitmap.height;
-
-    if(!width || !height || width*height>24000000) return file;
-
-    const canvas=document.createElement('canvas');
-    canvas.width=width;
-    canvas.height=height;
-
-    const ctx=canvas.getContext('2d',{willReadFrequently:true});
-    if(!ctx) return file;
-
-    ctx.drawImage(bitmap,0,0,width,height);
-
-    const original=ctx.getImageData(0,0,width,height);
-    const blurCanvas=document.createElement('canvas');
-    blurCanvas.width=width;
-    blurCanvas.height=height;
-
-    const blurCtx=blurCanvas.getContext('2d',{willReadFrequently:true});
-    if(!blurCtx) return file;
-
-    blurCtx.filter='blur(1.5px)';
-    blurCtx.drawImage(canvas,0,0);
-    blurCtx.filter='none';
-
-    const soft=blurCtx.getImageData(0,0,width,height);
-    const src=original.data;
-    const blurred=soft.data;
-
-    for(let i=0;i<src.length;i+=4){
-      if(src[i+3]===0) continue;
-
-      for(let c=0;c<3;c++){
-        const detail=src[i+c]-blurred[i+c];
-        src[i+c]=Math.max(0,Math.min(255,src[i+c]+detail*0.85));
-      }
-    }
-
-    ctx.putImageData(original,0,0);
-
-    blurCtx.clearRect(0,0,width,height);
-    blurCtx.filter='blur(3px)';
-    blurCtx.drawImage(canvas,0,0);
-    blurCtx.filter='none';
-
-    const broadBlur=blurCtx.getImageData(0,0,width,height);
-    const broad=broadBlur.data;
-
-    for(let i=0;i<src.length;i+=4){
-      if(src[i+3]===0) continue;
-
-      for(let c=0;c<3;c++){
-        const detail=src[i+c]-broad[i+c];
-        src[i+c]=Math.max(0,Math.min(255,src[i+c]+detail*0.22));
-      }
-    }
-
-    ctx.putImageData(original,0,0);
-
-    const quality=mime==='image/jpeg'?0.96:0.98;
-
-    const blob=await new Promise(resolve=>{
-      canvas.toBlob(resolve,mime,quality);
-    });
-
-    if(!blob) return file;
-
-    const ext=mime==='image/png'?'png':
-              mime==='image/webp'?'webp':'jpg';
-
-    const base=(file.name||'image').replace(/\.[^.]+$/,'');
-
-    return new File(
-      [blob],
-      `${base}.${ext}`,
-      {type:mime,lastModified:Date.now()}
-    );
-
-  }catch(e){
-    console.warn('تعذر تحسين الصورة، سيتم رفع الأصلية:',e);
-    return file;
-  }finally{
-    if(bitmap) bitmap.close();
-  }
-}
-
-async function uploadFile(file){
-  if(!currentUser) throw new Error('سجّلي الدخول أولاً.');
-
-  const upload=await enhanceImageForUpload(file);
-  const mime=upload.type||file.type||'image/jpeg';
-
-  const ext=mime==='image/png'?'png':
-            mime==='image/webp'?'webp':
-            mime==='image/jpeg'?'jpg':
-            (upload.name.split('.').pop()||'jpg')
-              .toLowerCase()
-              .replace(/[^a-z0-9]/g,'');
-
-  const path=`${currentUser.id}/${crypto.randomUUID()}.${ext}`;
-
-  const{error}=await db.storage.from(BUCKET).upload(
-    path,
-    upload,
-    {
-      cacheControl:'3600',
-      upsert:false,
-      contentType:mime
-    }
-  );
-
-  if(error) throw error;
-
-  return db.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
-}
-
+async function uploadFile(file){if(!currentUser)throw new Error('سجّلي الدخول أولاً.');const ext=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'');const path=`${currentUser.id}/${crypto.randomUUID()}.${ext}`;const{error}=await db.storage.from(BUCKET).upload(path,file,{cacheControl:'3600',upsert:false,contentType:file.type});if(error)throw error;return db.storage.from(BUCKET).getPublicUrl(path).data.publicUrl}
 function selectedCategories(){const chosen=[...$('newCategories').selectedOptions].map(o=>o.value),extra=$('newCustomCategory').value.trim();if(extra)chosen.push(extra);return[...new Set(chosen)]}
 async function saveManga(){if(!isAdmin())return status('adminStatus','ما عندج صلاحية الإدارة.');const title=$('newTitle').value.trim();if(!title)return status('adminStatus','اكتبي اسم المانهوا.');status('adminStatus','جاري الحفظ...');try{let cover_url=editingManga?.cover||'';const file=$('newCoverFile').files[0];if(file)cover_url=await uploadFile(file);const cats=selectedCategories(),payload={title,category:cats.length?cats.join(', '):'عام',cover_url,description:$('newDescription').value.trim()};const query=editingManga?db.from('manhwa').update(payload).eq('id',editingManga.id):db.from('manhwa').insert(payload);const{error}=await query;if(error)throw error;status('adminStatus',editingManga?'تم تعديل المانهوا.':'تمت إضافة المانهوا.');resetMangaForm();await loadManga()}catch(e){status('adminStatus','تعذر الحفظ: '+e.message)}}
 function editManga(id){const m=manga.find(x=>String(x.id)===String(id));if(!m)return;editingManga=m;$('newTitle').value=m.title;$('newDescription').value=m.description;$('newCustomCategory').value='';const cats=categoriesOf(m);[...$('newCategories').options].forEach(o=>o.selected=cats.includes(o.value));$('mangaFormTitle').textContent='تعديل مانهوا';$('saveMangaBtn').textContent='حفظ التعديل';$('cancelMangaEdit').hidden=false;openAdmin();showAdminTab('chaptersAdmin')}
@@ -584,4 +454,16 @@ async function resetSiteImage(key){
 }
 document.querySelectorAll('[data-install-image]').forEach(b=>b.addEventListener('click',()=>installSiteImage(b.dataset.installImage)));
 document.querySelectorAll('[data-reset-image]').forEach(b=>b.addEventListener('click',()=>resetSiteImage(b.dataset.resetImage)));
-['hero','mascot','floatingMascot','background','footer'].forEach(k=>$('file-'+k).addEventListener('chang
+['hero','mascot','floatingMascot','background','footer'].forEach(k=>$('file-'+k).addEventListener('change',()=>{const f=$('file-'+k).files[0];if(!f)return;const u=URL.createObjectURL(f);$('preview-'+k).innerHTML=`<img src="${u}" alt="معاينة الصورة المختارة">`;$('status-'+k).textContent='الصورة جاهزة. اضغطي تركيب الصورة حتى تنرفع للموقع.'}));
+
+document.addEventListener('click',async e=>{const open=e.target.closest('[data-open-manga]');if(open){e.preventDefault();openMangaDetails(open.dataset.openManga);return}const b=e.target.closest('[data-action]');if(!b)return;const id=b.dataset.id;switch(b.dataset.action){case'show':openMangaDetails(id);break;case'read':await openReader(id);break;case'favorite':await toggleRelation('favorites',id);break;case'follow':await toggleRelation('follows',id);break;case'edit-manga':editManga(id);break;case'delete-manga':await deleteManga(id);break;case'edit-chapter':editChapter(id);break;case'delete-chapter':await deleteChapter(id);break;case'read-notif':if(currentUser){const{error}=await db.from('notifications').update({is_read:true}).eq('id',id).eq('user_id',currentUser.id);if(error)alert(error.message);await loadNotifications()}break}});
+$('searchInput').addEventListener('input',renderManga);document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.filter;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));renderManga()}));
+document.querySelectorAll('[data-admin-tab]').forEach(b=>b.addEventListener('click',()=>showAdminTab(b.dataset.adminTab)));
+$('signInBtn').onclick=signIn;$('signUpBtn').onclick=signUp;$('signOutBtn').onclick=signOut;$('closeAccount').onclick=closeAccount;$('refreshAccount').onclick=refreshPersonal;$('saveMangaBtn').onclick=saveManga;$('saveChapterBtn').onclick=saveChapter;$('cancelMangaEdit').onclick=resetMangaForm;$('cancelChapterEdit').onclick=resetChapterForm;$('closeReader').onclick=closeReader;$('mergeUploadBtn').onclick=mergeSelectedImages;$('backToLibrary').onclick=backToLibrary;
+$('accountModal').addEventListener('click',e=>{if(e.target===$('accountModal'))closeAccount()});
+db.auth.onAuthStateChange((_event,session)=>{currentUser=session?.user||null;updateAccountUI();if(currentUser)setTimeout(refreshPersonal,0)});
+async function start(){await readImageSettings();applyImageSettings();await loadUser();await Promise.all([loadManga(),loadChapters()]);await refreshPersonal();applyImageSettings()}
+start();
+</script>
+</body>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                    
