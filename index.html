@@ -8,287 +8,62 @@
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#080609;--panel:#120b12;--panel2:#1b0c17;--red:#b0003a;--bright:#ef1b58;--pink:#ff7199;--line:#492033;--white:#f8eaf0;--muted:#a994a0}
-*{box-sizing:border-box;scroll-behavior:smooth}
-body{margin:0;background:radial-gradient(ellipse at 50% 35%,#260b1b 0%,transparent 48%),radial-gradient(ellipse at 50% 100%,#200817 0%,transparent 50%),var(--bg);color:var(--white);font-family:Cairo,sans-serif}
-button,input,textarea,select{font:inherit}
-button{cursor:pointer}
-a{color:inherit;text-decoration:none}
-[hidden]{display:none!important}
+*{box-sizing:border-box;scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% 35%,#260b1b 0%,transparent 48%),radial-gradient(ellipse at 50% 100%,#200817 0%,transparent 50%),var(--bg);color:var(--white);font-family:Cairo,sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}[hidden]{display:none!important}
 header{position:sticky;top:0;z-index:30;background:rgba(12,7,13,.94);backdrop-filter:blur(15px);border-bottom:1px solid #632039}
 .topbar{max-width:1200px;margin:auto;padding:13px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.logo{font-size:22px;font-weight:900;white-space:nowrap;color:#f7e8ee;text-shadow:0 0 15px #b0003a}
-.logo span{color:var(--pink)}
-nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-nav a,.nav-button{background:#170d16;border:1px solid #4b2638;color:#e9d6df;padding:8px 12px;border-radius:10px;font-size:12px;transition:.2s}
-nav a:hover,.nav-button:hover{background:#5b102c;border-color:var(--pink);color:white}
-.hero{width:100%;max-width:none;margin:18px auto 30px;padding:0 12px}
-.hero-frame{min-height:460px;position:relative;overflow:hidden;border:1px solid #552137;border-radius:15px;background:linear-gradient(90deg,rgba(8,5,10,.04),rgba(8,5,10,.25) 42%,#0b070d 100%),linear-gradient(0deg,#0b070d 0%,transparent 70%),url("maki-hero.png") center 35%/cover no-repeat,radial-gradient(ellipse at 35% 30%,#76213e,#170914 70%)}
+.logo{font-size:22px;font-weight:900;white-space:nowrap;color:#f7e8ee;text-shadow:0 0 15px #b0003a}.logo span{color:var(--pink)}
+nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap}nav a,.nav-button{background:#170d16;border:1px solid #4b2638;color:#e9d6df;padding:8px 12px;border-radius:10px;font-size:12px;transition:.2s}nav a:hover,.nav-button:hover{background:#5b102c;border-color:var(--pink);color:white}
+.hero{width:100%;max-width:none;margin:18px auto 30px;padding:0 12px}.hero-frame{min-height:460px;position:relative;overflow:hidden;border:1px solid #552137;border-radius:15px;background:linear-gradient(90deg,rgba(8,5,10,.04),rgba(8,5,10,.25) 42%,#0b070d 100%),linear-gradient(0deg,#0b070d 0%,transparent 70%),url("maki-hero.png") center 35%/cover no-repeat,radial-gradient(ellipse at 35% 30%,#76213e,#170914 70%)}
 .hero-frame:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 40%,rgba(8,5,10,.78) 100%)}
-.hero-content{position:absolute;z-index:2;right:5%;bottom:28px;max-width:430px}
-.hero-mini{font-size:10px;letter-spacing:4px;color:#ff91b0}
-.hero h1{font-size:clamp(25px,5vw,42px);margin:4px 0;color:white}
-.hero h1 span{color:var(--pink)}
-.hero p{font-size:12px;color:#d8c1cc;margin:5px 0 14px}
-.main-btn{border:1px solid #e44b79;border-radius:8px;padding:9px 15px;background:linear-gradient(135deg,#c50043,#72001f);color:white;font-weight:800;font-size:12px;box-shadow:0 0 14px #90002e44}
-.main-btn:hover{filter:brightness(1.2)}
-.soft-btn{border:1px solid #593044;border-radius:8px;padding:8px 12px;background:#1a1019;color:#f3dce6;font-size:12px}
-.danger-btn{border:1px solid #a52b4e;border-radius:8px;padding:8px 12px;background:#3c101e;color:white;font-size:12px}
-main{max-width:1200px;margin:auto;padding:0 20px 50px}
-.section{margin:25px 0 35px;scroll-margin-top:90px}
-.section-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 15px}
-.section-title h2{font-size:18px;margin:0}
-.section-title h2:after{content:"";display:inline-block;width:4px;height:18px;background:var(--bright);margin-right:9px;vertical-align:middle;box-shadow:0 0 10px var(--bright)}
-.search-box{margin:22px 0 13px;position:relative}
-.search-box input{width:100%;padding:14px 18px;background:#100a11;border:1px solid #54263c;border-radius:30px;color:white;outline:none;font-size:12px}
-.search-box input:focus{border-color:var(--pink);box-shadow:0 0 12px #b0003a33}
-.category-box{border:1px solid #512338;border-radius:13px;overflow:hidden;background:#120b12;margin-bottom:25px}
-.category-heading{padding:13px 16px;background:#1b0d18;font-weight:900;font-size:17px;color:#f7dce7}
-.category-heading span{color:var(--pink)}
-.filters{display:flex;overflow-x:auto;scrollbar-width:thin;border-top:1px solid #492033}
-.filter{flex:1;min-width:95px;padding:15px 10px;border:0;border-left:1px solid #35202d;background:#100a11;color:#d9c3ce;font-size:12px}
-.filter.active{background:#3c1025;color:white;box-shadow:inset 0 -3px var(--bright)}
-.filter:hover{background:#351021}
-.reading-corner{text-align:center;padding:18px 0 26px;border-bottom:1px solid #452033;overflow:hidden}
-.reading-corner h2{font-size:18px;margin:0 0 8px}
-.reading-corner p{font-size:10px;color:#bba8b2}
+.hero-content{position:absolute;z-index:2;right:5%;bottom:28px;max-width:430px}.hero-mini{font-size:10px;letter-spacing:4px;color:#ff91b0}.hero h1{font-size:clamp(25px,5vw,42px);margin:4px 0;color:white}.hero h1 span{color:var(--pink)}.hero p{font-size:12px;color:#d8c1cc;margin:5px 0 14px}
+.main-btn{border:1px solid #e44b79;border-radius:8px;padding:9px 15px;background:linear-gradient(135deg,#c50043,#72001f);color:white;font-weight:800;font-size:12px;box-shadow:0 0 14px #90002e44}.main-btn:hover{filter:brightness(1.2)}
+.soft-btn{border:1px solid #593044;border-radius:8px;padding:8px 12px;background:#1a1019;color:#f3dce6;font-size:12px}.danger-btn{border:1px solid #a52b4e;border-radius:8px;padding:8px 12px;background:#3c101e;color:white;font-size:12px}
+main{max-width:1200px;margin:auto;padding:0 20px 50px}.section{margin:25px 0 35px;scroll-margin-top:90px}.section-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 15px}.section-title h2{font-size:18px;margin:0}.section-title h2:after{content:"";display:inline-block;width:4px;height:18px;background:var(--bright);margin-right:9px;vertical-align:middle;box-shadow:0 0 10px var(--bright)}
+.search-box{margin:22px 0 13px;position:relative}.search-box input{width:100%;padding:14px 18px;background:#100a11;border:1px solid #54263c;border-radius:30px;color:white;outline:none;font-size:12px}.search-box input:focus{border-color:var(--pink);box-shadow:0 0 12px #b0003a33}
+.category-box{border:1px solid #512338;border-radius:13px;overflow:hidden;background:#120b12;margin-bottom:25px}.category-heading{padding:13px 16px;background:#1b0d18;font-weight:900;font-size:17px;color:#f7dce7}.category-heading span{color:var(--pink)}
+.filters{display:flex;overflow-x:auto;scrollbar-width:thin;border-top:1px solid #492033}.filter{flex:1;min-width:95px;padding:15px 10px;border:0;border-left:1px solid #35202d;background:#100a11;color:#d9c3ce;font-size:12px}.filter.active{background:#3c1025;color:white;box-shadow:inset 0 -3px var(--bright)}.filter:hover{background:#351021}
+.reading-corner{text-align:center;padding:18px 0 26px;border-bottom:1px solid #452033;overflow:hidden}.reading-corner h2{font-size:18px;margin:0 0 8px}.reading-corner p{font-size:10px;color:#bba8b2}
 .mascot{width:100%;max-width:1400px;height:620px;object-fit:cover;object-position:center 42%;display:block;margin:16px auto 0;filter:drop-shadow(0 0 22px #b0003a66)}
 #floatingMaki{position:fixed;left:18px;bottom:12px;z-index:25;width:155px;display:flex;flex-direction:column;align-items:center;pointer-events:none}
 #floatingMakiImage{width:145px;height:175px;object-fit:contain;display:block;filter:drop-shadow(0 0 15px #b0003a66)}
-.maki-bubble{position:relative;background:linear-gradient(135deg,#260d1c,#100811);border:1px solid #ef1b58;color:#ffe6ef;border-radius:14px;padding:8px 13px;font-size:12px;font-weight:800;white-space:nowrap;box-shadow:0 0 15px #b0003a55;margin-bottom:4px}
-.maki-bubble:after{content:"";position:absolute;bottom:-8px;left:50%;transform:translateX(-50%) rotate(45deg);width:13px;height:13px;background:#1b0c17;border-right:1px solid #ef1b58;border-bottom:1px solid #ef1b58}
-.manga-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
-.manga-card{overflow:hidden;background:linear-gradient(145deg,#1c101a,#0e090f);border:1px solid #492238;border-radius:12px;transition:.2s}
-.manga-card:hover{transform:translateY(-3px);border-color:#a52c58;box-shadow:0 8px 22px #0008}
-.cover{height:230px;background:#160c15;overflow:hidden}
-.cover img{width:100%;height:100%;object-fit:cover;display:block}
-.cover-empty{height:100%;display:flex;align-items:center;justify-content:center;color:#9d647b;font-size:35px}
-.card-info{padding:12px}
-.card-info h3{font-size:14px;margin:0 0 5px}
-.card-info p{font-size:11px;color:var(--muted);line-height:1.8}
-.card-actions{display:flex;gap:6px;flex-wrap:wrap}
-.card-actions button{font-size:10px;padding:7px 9px}
-.badge{display:inline-block;background:#461027;color:#ffb1c7;border:1px solid #70223e;border-radius:20px;padding:2px 8px;font-size:10px;margin:2px}
-.empty{padding:25px;text-align:center;color:#aa929e;border:1px dashed #512338;border-radius:10px;grid-column:1/-1;font-size:12px}
-.feature-box{background:linear-gradient(120deg,#1b0d18,#100a11);border:1px solid #4b2338;border-radius:13px;padding:18px;margin:25px 0}
-.feature-box h3{font-size:16px;margin:0 0 12px}
-.feature-empty{min-height:70px;border:1px dashed #492033;border-radius:9px;display:flex;align-items:center;justify-content:center;color:#a994a0;font-size:12px}
-.chapter-list{display:grid;gap:9px}
-.chapter-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;background:#140c14;border:1px solid #452033;border-radius:9px;font-size:12px}
-.about-box,.panel{background:linear-gradient(135deg,#1b0d18,#0e090f);border:1px solid #512338;border-radius:12px;padding:20px;line-height:2}
-.panel{margin-top:15px}
-.panel h3{color:var(--pink);font-size:15px}
-.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
-.field{width:100%;padding:11px 13px;margin:6px 0;border:1px solid #512338;border-radius:8px;background:#100a11;color:white;outline:none;font-size:12px}
-.field:focus{border-color:var(--pink)}
-.field option{background:#170d16}
-.admin-list{display:grid;gap:8px;margin-top:12px}
-.admin-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px;background:#100a11;border:1px solid #452033;border-radius:8px;font-size:12px}
-.tiny{font-size:10px;color:#bda7b2}
-.status{font-size:12px;color:#ff9ab6;min-height:22px}
-hr{border:0;border-top:1px solid #492033;margin:22px 0}
-.reader{display:none;margin:20px 0;padding:14px;border:1px solid #512338;border-radius:12px;background:#100a11;text-align:center}
-.reader.show{display:block}
-.reader-controls{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
-.reader-pages{max-width:900px;margin:15px auto 0;line-height:0}
-.reader-pages img{display:block;width:100%;height:auto;margin:0;padding:0;border:0;vertical-align:top}
-.modal{display:none;position:fixed;inset:0;z-index:100;background:#000d;align-items:center;justify-content:center;padding:15px}
-.modal.show{display:flex}
-.modal-box{width:min(500px,100%);max-height:90vh;overflow:auto;background:#170d17;border:1px solid #9c3156;border-radius:13px;padding:22px;box-shadow:0 0 30px #9c003d33}
-.modal-box h2{color:var(--pink);font-size:20px}
-.close-btn{float:left;border:0;background:transparent;color:#ff91b0;font-size:25px}
-.account-tools{display:flex;gap:8px;flex-wrap:wrap}
-.notification{padding:12px;border-bottom:1px solid #492033;font-size:12px}
-.notification.unread{background:#2a1020}
-footer{border-top:1px solid #492033;text-align:center;padding:25px 15px;color:#a994a0;font-size:11px}
-footer .logo{font-size:18px}
-.image-manager{margin-top:22px;padding:18px;border:1px solid #74304b;border-radius:12px;background:linear-gradient(135deg,#21101d,#100a11)}
-.image-manager h3{margin-top:0}
-.image-manager-intro{font-size:11px;color:#c6aebb;line-height:1.9}
-.image-slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
-.image-slot{padding:13px;border:1px solid #512338;border-radius:10px;background:#100a11;min-width:0}
-.image-slot h4{margin:0 0 8px;color:#ff9ab6;font-size:13px}
-.image-preview{height:145px;border:1px dashed #673047;border-radius:8px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#080609;color:#a994a0;font-size:11px}
-.image-preview img{width:100%;height:100%;object-fit:contain}
-.image-slot .field{margin:9px 0}
-.image-slot-actions{display:flex;gap:7px;flex-wrap:wrap}
-.image-slot-actions button{flex:1}
-.image-status{font-size:10px;color:#ff9ab6;min-height:18px;margin-top:7px}
-.admin-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
-.admin-tab.active{background:#6c1235;border-color:var(--pink)}
-.detail-hero{display:grid;grid-template-columns:220px 1fr;gap:22px;background:linear-gradient(135deg,#1b0d18,#0e090f);border:1px solid #512338;border-radius:13px;padding:18px}
-.detail-cover{width:100%;max-height:330px;object-fit:cover;border-radius:9px}
-.detail-description{line-height:2;color:#d9c3ce;font-size:13px;white-space:pre-wrap}
-.detail-chapters{margin-top:20px}
-.detail-chapters .chapter-item{margin-bottom:8px}
-.back-row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
-.merge-note{font-size:11px;color:#c6aebb;line-height:1.8}
-@media(max-width:700px){
-.hero{padding:0 8px;margin:12px auto 22px}
-.hero-frame{min-height:350px;background-position:center center}
-.topbar{justify-content:center;padding:10px 12px}
-.logo{font-size:19px}
-nav{justify-content:center;gap:6px}
-nav a,.nav-button{font-size:10px;padding:7px 9px}
-.hero{padding:0;margin:12px 12px 20px}
-.hero-frame{min-height:275px;background-position:38% center}
-.hero-content{right:4%;bottom:15px;max-width:70%}
-.hero h1{font-size:25px}
-.hero p{font-size:10px}
-main{padding:0 12px 40px}
-.section{margin:22px 0 30px}
-.section-title h2{font-size:15px}
-.filters{justify-content:flex-start}
-.filter{min-width:16.6%;font-size:10px;padding:13px 7px}
-.reading-corner{padding:14px 0 20px}
-.mascot{width:100%;max-width:none;height:460px;object-fit:cover;object-position:center 42%;margin-top:12px}
-#floatingMaki{left:5px;bottom:7px;width:95px}
-#floatingMakiImage{width:88px;height:105px}
-.maki-bubble{font-size:9px;padding:6px 7px;border-radius:10px}
-.maki-bubble:after{width:9px;height:9px;bottom:-6px}
-.manga-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.cover{height:190px}
-.card-info{padding:9px}
-.card-info h3{font-size:12px}
-.card-info p{font-size:10px}
-.card-actions button{font-size:9px;padding:6px}
-.admin-grid{grid-template-columns:1fr}
-.admin-row{align-items:flex-start;flex-direction:column}
-.chapter-item{font-size:10px}
-.image-slots{grid-template-columns:1fr}
-.detail-hero{grid-template-columns:1fr}
-.detail-cover{max-width:230px;margin:auto}
-.reader{padding:8px}
-.reader-controls button{font-size:10px;padding:7px}
-}
-@media(min-width:701px){
-.mascot{width:100%;max-width:1400px;height:620px}
-#floatingMaki{width:155px}
-#floatingMakiImage{width:145px;height:175px}
-.maki-bubble{font-size:13px}
-}
+.maki-bubble{position:relative;background:linear-gradient(135deg,#260d1c,#100811);border:1px solid #ef1b58;color:#ffe6ef;border-radius:14px;padding:8px 13px;font-size:12px;font-weight:800;white-space:nowrap;box-shadow:0 0 15px #b0003a55;margin-bottom:4px}.maki-bubble:after{content:"";position:absolute;bottom:-8px;left:50%;transform:translateX(-50%) rotate(45deg);width:13px;height:13px;background:#1b0c17;border-right:1px solid #ef1b58;border-bottom:1px solid #ef1b58}
+.manga-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}.manga-card{overflow:hidden;background:linear-gradient(145deg,#1c101a,#0e090f);border:1px solid #492238;border-radius:12px;transition:.2s}.manga-card:hover{transform:translateY(-3px);border-color:#a52c58;box-shadow:0 8px 22px #0008}
+.cover{height:230px;background:#160c15;overflow:hidden}.cover img{width:100%;height:100%;object-fit:cover;display:block}.cover-empty{height:100%;display:flex;align-items:center;justify-content:center;color:#9d647b;font-size:35px}.card-info{padding:12px}.card-info h3{font-size:14px;margin:0 0 5px}.card-info p{font-size:11px;color:var(--muted);line-height:1.8}.card-actions{display:flex;gap:6px;flex-wrap:wrap}.card-actions button{font-size:10px;padding:7px 9px}.badge{display:inline-block;background:#461027;color:#ffb1c7;border:1px solid #70223e;border-radius:20px;padding:2px 8px;font-size:10px;margin:2px}.empty{padding:25px;text-align:center;color:#aa929e;border:1px dashed #512338;border-radius:10px;grid-column:1/-1;font-size:12px}
+.feature-box{background:linear-gradient(120deg,#1b0d18,#100a11);border:1px solid #4b2338;border-radius:13px;padding:18px;margin:25px 0}.feature-box h3{font-size:16px;margin:0 0 12px}.feature-empty{min-height:70px;border:1px dashed #492033;border-radius:9px;display:flex;align-items:center;justify-content:center;color:#a994a0;font-size:12px}
+.chapter-list{display:grid;gap:9px}.chapter-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;background:#140c14;border:1px solid #452033;border-radius:9px;font-size:12px}
+.about-box,.panel{background:linear-gradient(135deg,#1b0d18,#0e090f);border:1px solid #512338;border-radius:12px;padding:20px;line-height:2}.panel{margin-top:15px}.panel h3{color:var(--pink);font-size:15px}.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.field{width:100%;padding:11px 13px;margin:6px 0;border:1px solid #512338;border-radius:8px;background:#100a11;color:white;outline:none;font-size:12px}.field:focus{border-color:var(--pink)}.field option{background:#170d16}.admin-list{display:grid;gap:8px;margin-top:12px}.admin-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px;background:#100a11;border:1px solid #452033;border-radius:8px;font-size:12px}.tiny{font-size:10px;color:#bda7b2}.status{font-size:12px;color:#ff9ab6;min-height:22px}hr{border:0;border-top:1px solid #492033;margin:22px 0}
+.reader{display:none;margin:20px 0;padding:14px;border:1px solid #512338;border-radius:12px;background:#100a11;text-align:center}.reader.show{display:block}.reader-controls{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}.reader-pages{max-width:900px;margin:15px auto 0;line-height:0}.reader-pages img{display:block;width:100%;height:auto;margin:0;padding:0;border:0;vertical-align:top}
+.modal{display:none;position:fixed;inset:0;z-index:100;background:#000d;align-items:center;justify-content:center;padding:15px}.modal.show{display:flex}.modal-box{width:min(500px,100%);max-height:90vh;overflow:auto;background:#170d17;border:1px solid #9c3156;border-radius:13px;padding:22px;box-shadow:0 0 30px #9c003d33}.modal-box h2{color:var(--pink);font-size:20px}.close-btn{float:left;border:0;background:transparent;color:#ff91b0;font-size:25px}.account-tools{display:flex;gap:8px;flex-wrap:wrap}.notification{padding:12px;border-bottom:1px solid #492033;font-size:12px}.notification.unread{background:#2a1020}
+footer{border-top:1px solid #492033;text-align:center;padding:25px 15px;color:#a994a0;font-size:11px}footer .logo{font-size:18px}
+.image-manager{margin-top:22px;padding:18px;border:1px solid #74304b;border-radius:12px;background:linear-gradient(135deg,#21101d,#100a11)}.image-manager h3{margin-top:0}.image-manager-intro{font-size:11px;color:#c6aebb;line-height:1.9}.image-slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.image-slot{padding:13px;border:1px solid #512338;border-radius:10px;background:#100a11;min-width:0}.image-slot h4{margin:0 0 8px;color:#ff9ab6;font-size:13px}.image-preview{height:145px;border:1px dashed #673047;border-radius:8px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#080609;color:#a994a0;font-size:11px}.image-preview img{width:100%;height:100%;object-fit:contain}.image-slot .field{margin:9px 0}.image-slot-actions{display:flex;gap:7px;flex-wrap:wrap}.image-slot-actions button{flex:1}.image-status{font-size:10px;color:#ff9ab6;min-height:18px;margin-top:7px}
+.admin-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.admin-tab.active{background:#6c1235;border-color:var(--pink)}.detail-hero{display:grid;grid-template-columns:220px 1fr;gap:22px;background:linear-gradient(135deg,#1b0d18,#0e090f);border:1px solid #512338;border-radius:13px;padding:18px}.detail-cover{width:100%;max-height:330px;object-fit:cover;border-radius:9px}.detail-description{line-height:2;color:#d9c3ce;font-size:13px;white-space:pre-wrap}.detail-chapters{margin-top:20px}.detail-chapters .chapter-item{margin-bottom:8px}.back-row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.merge-note{font-size:11px;color:#c6aebb;line-height:1.8}
+@media(max-width:700px){.hero{padding:0 8px;margin:12px auto 22px}.hero-frame{min-height:350px;background-position:center center}.topbar{justify-content:center;padding:10px 12px}.logo{font-size:19px}nav{justify-content:center;gap:6px}nav a,.nav-button{font-size:10px;padding:7px 9px}.hero{padding:0;margin:12px 12px 20px}.hero-frame{min-height:275px;background-position:38% center}.hero-content{right:4%;bottom:15px;max-width:70%}.hero h1{font-size:25px}.hero p{font-size:10px}main{padding:0 12px 40px}.section{margin:22px 0 30px}.section-title h2{font-size:15px}.filters{justify-content:flex-start}.filter{min-width:16.6%;font-size:10px;padding:13px 7px}.reading-corner{padding:14px 0 20px}.mascot{width:100%;max-width:none;height:460px;object-fit:cover;object-position:center 42%;margin-top:12px}#floatingMaki{left:5px;bottom:7px;width:95px}#floatingMakiImage{width:88px;height:105px}.maki-bubble{font-size:9px;padding:6px 7px;border-radius:10px}.maki-bubble:after{width:9px;height:9px;bottom:-6px}.manga-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cover{height:190px}.card-info{padding:9px}.card-info h3{font-size:12px}.card-info p{font-size:10px}.card-actions button{font-size:9px;padding:6px}.admin-grid{grid-template-columns:1fr}.admin-row{align-items:flex-start;flex-direction:column}.chapter-item{font-size:10px}.image-slots{grid-template-columns:1fr}.detail-hero{grid-template-columns:1fr}.detail-cover{max-width:230px;margin:auto}.reader{padding:8px}.reader-controls button{font-size:10px;padding:7px}}
+@media(min-width:701px){.mascot{width:100%;max-width:1400px;height:620px}#floatingMaki{width:155px}#floatingMakiImage{width:145px;height:175px}.maki-bubble{font-size:13px}}
 /* تعديلات أحجام الصور فقط */
 @media(max-width:700px){
-#floatingMaki{width:140px;left:5px;bottom:7px}
-#floatingMakiImage{width:132px;height:158px}
-.maki-bubble{font-size:9px;padding:6px 7px}
-.mascot{width:100%;height:270px;max-width:100%;object-fit:contain;object-position:center;margin-top:8px}
+  #floatingMaki{width:140px;left:5px;bottom:7px}
+  #floatingMakiImage{width:132px;height:158px}
+  .maki-bubble{font-size:9px;padding:6px 7px}
+  .mascot{width:100%;height:270px;max-width:100%;object-fit:contain;object-position:center;margin-top:8px}
 }
 @media(min-width:701px){
-#floatingMaki{width:190px}
-#floatingMakiImage{width:180px;height:215px}
-.mascot{height:620px}
+  #floatingMaki{width:190px}
+  #floatingMakiImage{width:180px;height:215px}
+  .mascot{height:620px}
 }
-
-/* ألوان وردية فاتحة */
-:root{
---bg:#fff5f8;
---panel:#fffafd;
---panel2:#ffedf3;
---red:#d85b83;
---bright:#e879a0;
---pink:#f3a4bd;
---line:#f0c5d4;
---white:#654657;
---muted:#a48695;
+/* إصلاح عرض الصور فقط */
+.cover img,.detail-cover,.reader-pages img,.image-preview img{
+  max-width:100%;
 }
-body{
-background:
-radial-gradient(ellipse at 12% 18%,#ffe1eb 0%,transparent 34%),
-radial-gradient(ellipse at 90% 72%,#fbe4ed 0%,transparent 40%),
-#fff7fa;
-color:#654657;
-}
-header{background:rgba(255,248,251,.94);border-bottom:1px solid #f0c8d6}
-.logo{color:#784b5d;text-shadow:0 0 12px #f4c6d5}
-.logo span{color:#d9799a}
-nav a,.nav-button,.soft-btn{background:#fff0f5;border-color:#edc6d4;color:#70495a}
-nav a:hover,.nav-button:hover{background:#f9dce7;border-color:#df8daa;color:#714254}
-.hero-frame{
-border-color:#edbfd0;
-background:
-linear-gradient(90deg,rgba(255,245,249,.03),rgba(50,15,30,.20) 42%,rgba(25,8,18,.72) 100%),
-linear-gradient(0deg,rgba(30,10,20,.55) 0%,transparent 70%),
-url("maki-hero.png") center 35%/cover no-repeat,
-radial-gradient(ellipse at 35% 30%,#f4bfd0,#fff0f5 70%);
-}
-.hero-frame:after{background:linear-gradient(90deg,transparent 40%,rgba(25,8,18,.35) 100%)}
-.hero h1{color:white;text-shadow:0 2px 12px #4a1b30}
-.hero p{color:#fff0f5}
-.hero-mini{color:#ffd3e0}
-.main-btn{background:linear-gradient(135deg,#ed91b0,#d96a91);border-color:#dc86a4;color:white;box-shadow:0 0 14px #d8759a33}
-.soft-btn{background:#fff0f5;border-color:#eac4d2;color:#714b5c}
-.danger-btn{background:#fff0f3;border-color:#e5a3b7;color:#a74e69}
-.search-box input,.field{background:#fffafd;border-color:#edc8d6;color:#684657}
-.search-box input::placeholder,.field::placeholder{color:#b38d9e}
-.category-box,.feature-box,.manga-card,.panel,.about-box,.chapter-item,.image-manager,.image-slot,.modal-box,.detail-hero{
-background:linear-gradient(135deg,#fffafd,#fff0f5);
-border-color:#efcad7;
-color:#684657;
-}
-.category-heading{background:#ffeaf1;color:#70475a}
-.filters{border-color:#f1d3de}
-.filter{background:#fff8fb;color:#79576a;border-left-color:#f2dce4}
-.filter.active{background:#f9e0e9;color:#77435a;box-shadow:inset 0 -3px #e783a5}
-.filter:hover{background:#ffeaf1}
-.reading-corner{border-color:#f0cbd8}
-.reading-corner p,.tiny,.card-info p,.empty,.merge-note,.image-manager-intro{color:#a08091}
-.mascot{
-width:100%;max-width:1400px;height:clamp(300px,55vw,620px);
-object-fit:contain;object-position:center;display:block;margin:12px auto 0;
-filter:drop-shadow(0 0 18px #e8a4bc55)
-}
-#floatingMaki{position:fixed;left:18px;bottom:12px;z-index:25;width:190px;display:flex;flex-direction:column;align-items:center;pointer-events:none}
-#floatingMakiImage{width:180px;height:215px;object-fit:contain;object-position:center;display:block;filter:drop-shadow(0 0 14px #e8a4bc55)}
-.maki-bubble{background:linear-gradient(135deg,#fffafd,#ffeaf1);border:1px solid #e9a9bf;color:#78475d;box-shadow:0 0 15px #e6a2b855}
-.maki-bubble:after{background:#ffeaf1;border-color:#e9a9bf}
-.cover{background:#ffedf3}
-.badge{background:#ffe5ee;color:#a34c6d;border-color:#f2bfd0}
-.feature-empty{border-color:#efcbd8;color:#a08091}
-.detail-description{color:#805e70}
-.reader{border-color:#efcad7;background:#fffafd}
-.modal{background:#6e4a5a66}
-.close-btn{color:#d9799a}
-.notification{border-color:#f1d5df}
-.notification.unread{background:#fff0f5}
-footer{border-color:#f0c8d6;background-color:#fff8fb;color:#987789}
-.image-preview{background:#fff7fa;border-color:#edc7d5;color:#a08091}
-.image-slot h4,.image-status,.status{color:#c36589}
-.admin-tab.active{background:#f5dce6;border-color:#dc8daa;color:#75465b}
-hr{border-color:#efd0db}
-.chapter-item{border-color:#efcad7}
-.reader-pages img{background:transparent}
-#homeDecorations{
-position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden;
-transition:opacity .25s;
-}
-#homeDecorations .decoration{
-position:absolute;opacity:.55;animation:decorationFloat 7s ease-in-out infinite;
-filter:drop-shadow(0 2px 5px #eaa2bb55);user-select:none;
-}
-#homeDecorations .flower{font-size:20px}
-#homeDecorations .bow{font-size:19px}
-@keyframes decorationFloat{
-0%,100%{transform:translateY(0) rotate(-8deg)}
-50%{transform:translateY(-16px) rotate(9deg)}
-}
-body.decorations-off #homeDecorations{opacity:0;visibility:hidden}
-body:not(.decorations-off) #homeDecorations{opacity:1;visibility:visible}
-header,main,.hero,footer{position:relative;z-index:2}
-#floatingMaki{position:fixed;z-index:25}
-@media(max-width:700px){
-.mascot{height:330px;object-fit:contain;object-position:center}
-#floatingMaki{width:140px;left:5px;bottom:7px}
-#floatingMakiImage{width:132px;height:158px;object-fit:contain}
-.maki-bubble{font-size:9px;padding:6px 7px}
-}
-@media(prefers-reduced-motion:reduce){
-#homeDecorations .decoration{animation:none}
-}
+.cover img{object-fit:contain}
+.detail-cover{object-fit:contain}
+.reader-pages img{object-fit:contain}
+.image-preview img{object-fit:contain}
 </style>
 </head>
 <body>
-<div id="homeDecorations" aria-hidden="true"></div>
-
 <header><div class="topbar"><div class="logo">♥ ماكي <span>الإمبراطورية</span> ♛</div><nav>
 <a href="#home">✦ الرئيسية</a><a href="#library">المكتبة</a><a href="#favorites">♥ مفضلتي</a><a href="#history">سجل القراءة</a>
 <button class="nav-button" onclick="openAccount()">♛ دخول</button><button class="nav-button" id="adminNav" hidden onclick="openAdmin()">لوحة الإدارة</button>
@@ -338,39 +113,47 @@ let manga=[],chapters=[],currentUser=null,filter='الكل',editingManga=null,ed
 const isAdmin=()=>currentUser?.app_metadata?.role==='admin';
 const status=(id,msg)=>$(id).textContent=msg;
 
-function setupHomeDecorations(){
-const root=$('homeDecorations');
-if(!root||root.childElementCount)return;
-const items=[
-['flower','🌸','7%','18%'],
-['bow','🎀','88%','15%'],
-['flower','🌷','92%','48%'],
-['bow','🎀','4%','58%'],
-['flower','🌸','76%','78%'],
-['flower','🌼','18%','82%'],
-['bow','🎀','55%','10%'],
-['flower','🌺','43%','68%']
-];
-items.forEach(([kind,emoji,left,top],i)=>{
-const span=document.createElement('span');
-span.className='decoration '+kind;
-span.textContent=emoji;
-span.style.left=left;
-span.style.top=top;
-span.style.animationDelay=(i*.7)+'s';
-root.appendChild(span);
-});
+/* معالجة روابط الصور حتى تظهر سواء كانت روابط كاملة أو مسارات تخزين */
+function imageUrl(value){
+  if(value&&typeof value==='object'){
+    value=value.url||value.publicUrl||value.public_url||value.src||value.path||'';
+  }
+  if(typeof value!=='string')return '';
+  value=value.trim();
+  if(!value)return '';
+  if(/^(https?:\/\/|data:image\/|blob:)/i.test(value))return value;
+  const storageMarker=`/storage/v1/object/public/${BUCKET}/`;
+  if(value.includes(storageMarker)){
+    return value.startsWith('/')?SUPABASE_URL+value:value;
+  }
+  if(value.startsWith(`${BUCKET}/`))value=value.slice(BUCKET.length+1);
+  if(value.startsWith('/'))value=value.slice(1);
+  if(value.startsWith('storage/v1/object/public/')){
+    return `${SUPABASE_URL}/${value}`;
+  }
+  if(value.includes('/')&&!value.startsWith('./')&&!value.startsWith('../')&&!value.startsWith('maki-')){
+    return db.storage.from(BUCKET).getPublicUrl(value).data.publicUrl;
+  }
+  return value;
 }
-function setHomeDecorations(show){
-document.body.classList.toggle('decorations-off',!show);
+function imageFallback(img){
+  img.onerror=null;
+  img.style.display='none';
+  const parent=img.parentElement;
+  if(parent&&parent.classList.contains('cover')){
+    parent.innerHTML='<div class="cover-empty">✦</div>';
+  }else if(parent&&parent.classList.contains('reader-pages')){
+    const note=document.createElement('div');
+    note.className='empty';
+    note.textContent='تعذر تحميل إحدى صفحات الفصل.';
+    parent.insertBefore(note,img.nextSibling);
+  }
 }
-
-function normalizeManga(r){let cats=r.categories??r.category??r.genre??'عام';if(Array.isArray(cats))cats=cats.join(',');return{id:r.id,title:r.title??r.name??'مانهوا بدون اسم',category:String(cats),cover:r.cover_url??r.cover??r.image_url??'',description:r.description??''}}
-function normalizeChapter(r){let pages=r.pages??r.images??[];if(typeof pages==='string'){try{pages=JSON.parse(pages)}catch{pages=pages.split(/\r?\n/)}}if(!Array.isArray(pages))pages=[];return{id:r.id,mangaId:r.manhwa_id,title:r.title??r.name??'فصل',pages}}
+function normalizeManga(r){let cats=r.categories??r.category??r.genre??'عام';if(Array.isArray(cats))cats=cats.join(',');return{id:r.id,title:r.title??r.name??'مانهوا بدون اسم',category:String(cats),cover:imageUrl(r.cover_url??r.cover??r.image_url??''),description:r.description??''}}
+function normalizeChapter(r){let pages=r.pages??r.images??[];if(typeof pages==='string'){try{pages=JSON.parse(pages)}catch{pages=pages.split(/\r?\n/)}}if(!Array.isArray(pages))pages=[];pages=pages.map(imageUrl).filter(Boolean);return{id:r.id,mangaId:r.manhwa_id,title:r.title??r.name??'فصل',pages}}
 function categoriesOf(m){return String(m.category||'عام').split(',').map(x=>x.trim()).filter(Boolean)}
-function openAccount(){$('accountModal').classList.add('show')}
-function closeAccount(){$('accountModal').classList.remove('show')}
-function openAdmin(){if(!isAdmin())return;setHomeDecorations(false);$('management').hidden=false;$('management').scrollIntoView({behavior:'smooth'});showAdminTab('chaptersAdmin')}
+function openAccount(){$('accountModal').classList.add('show')}function closeAccount(){$('accountModal').classList.remove('show')}
+function openAdmin(){if(!isAdmin())return;$('management').hidden=false;$('management').scrollIntoView({behavior:'smooth'});showAdminTab('chaptersAdmin')}
 function showAdminTab(id){document.querySelectorAll('.admin-pane').forEach(p=>p.hidden=p.id!==id);document.querySelectorAll('.admin-tab').forEach(b=>b.classList.toggle('active',b.dataset.adminTab===id))}
 function updateAccountUI(){const logged=!!currentUser;$('loggedOut').hidden=logged;$('loggedIn').hidden=!logged;$('userEmail').textContent=logged?currentUser.email:'';$('management').hidden=!isAdmin();$('adminNav').hidden=!isAdmin();$('notifications').hidden=!logged;if(!logged){$('favoritesGrid').innerHTML='<div class="empty">سجّلي الدخول لعرض مفضلتج.</div>';$('historyList').innerHTML='<div class="empty">سجّلي الدخول لعرض سجل القراءة.</div>';$('notificationsList').innerHTML=''}}
 async function loadUser(){const{data,error}=await db.auth.getSession();if(error)console.error(error);currentUser=data.session?.user||null;updateAccountUI()}
@@ -379,33 +162,13 @@ async function signIn(){const email=$('email').value.trim(),password=$('password
 async function signOut(){const{error}=await db.auth.signOut();if(error){status('accountStatus',error.message);return}currentUser=null;updateAccountUI();status('accountStatus','تم تسجيل الخروج.')}
 async function loadManga(){const{data,error}=await db.from('manhwa').select('*').order('id',{ascending:false});if(error){$('mangaGrid').innerHTML='<div class="empty">تعذر تحميل المكتبة. تحققي من إعداد جدول manhwa.</div>';console.error(error);return}manga=(data||[]).map(normalizeManga);renderManga();fillMangaSelect();renderAdminLists()}
 async function loadChapters(){const{data,error}=await db.from('chapters').select('*').order('id',{ascending:false});if(error){$('chapterList').innerHTML='<div class="empty">تعذر تحميل الفصول. تحققي من إعداد جدول chapters.</div>';console.error(error);return}chapters=(data||[]).map(normalizeChapter);renderChapters();renderAdminLists()}
-function card(m){return `<article class="manga-card"><div class="cover" data-open-manga="${safe(m.id)}">${m.cover?`<img src="${safe(m.cover)}" alt="${safe(m.title)}" loading="lazy">`:'<div class="cover-empty">✦</div>'}</div><div class="card-info"><h3><a href="#" data-open-manga="${safe(m.id)}">${safe(m.title)}</a></h3><div>${categoriesOf(m).map(c=>`<span class="badge">${safe(c)}</span>`).join('')}</div><p>${safe(m.description)}</p><div class="card-actions"><button class="main-btn" data-action="show" data-id="${safe(m.id)}">الفصول</button><button class="soft-btn" data-action="favorite" data-id="${safe(m.id)}">♡</button><button class="soft-btn" data-action="follow" data-id="${safe(m.id)}">متابعة</button></div></div></article>`}
+function card(m){return `<article class="manga-card"><div class="cover" data-open-manga="${safe(m.id)}">${m.cover?`<img src="${safe(m.cover)}" alt="${safe(m.title)}" loading="lazy" onerror="imageFallback(this)">`:'<div class="cover-empty">✦</div>'}</div><div class="card-info"><h3><a href="#" data-open-manga="${safe(m.id)}">${safe(m.title)}</a></h3><div>${categoriesOf(m).map(c=>`<span class="badge">${safe(c)}</span>`).join('')}</div><p>${safe(m.description)}</p><div class="card-actions"><button class="main-btn" data-action="show" data-id="${safe(m.id)}">الفصول</button><button class="soft-btn" data-action="favorite" data-id="${safe(m.id)}">♡</button><button class="soft-btn" data-action="follow" data-id="${safe(m.id)}">متابعة</button></div></div></article>`}
 function renderManga(){const q=$('searchInput').value.trim().toLowerCase(),list=manga.filter(m=>m.title.toLowerCase().includes(q)&&(filter==='الكل'||categoriesOf(m).includes(filter)));$('mangaGrid').innerHTML=list.length?list.map(card).join(''):'<div class="empty">ماكو نتائج حالياً.</div>';const featured=manga.slice(0,4);$('featuredGrid').innerHTML=featured.length?featured.map(card).join(''):'<div class="feature-empty">ماكو مانهوا حالياً</div>'}
 function renderChapters(){$('chapterList').innerHTML=chapters.length?chapters.slice(0,20).map(ch=>{const m=manga.find(x=>String(x.id)===String(ch.mangaId));return `<div class="chapter-item"><span><strong>${safe(m?.title||'مانهوا')}</strong> — ${safe(ch.title)}</span><button class="main-btn" data-action="read" data-id="${safe(ch.id)}">قراءة</button></div>`}).join(''):'<div class="empty">لا توجد تحديثات حالياً.</div>'}
 function showChapters(id){openMangaDetails(id)}
-function openMangaDetails(id){
-const m=manga.find(x=>String(x.id)===String(id));
-if(!m)return;
-setHomeDecorations(false);
-detailsManga=m;
-$('detailsContent').innerHTML=`<div class="detail-hero"><div>${m.cover?`<img class="detail-cover" src="${safe(m.cover)}" alt="${safe(m.title)}">`:'<div class="cover-empty">✦</div>'}</div><div><h2>${safe(m.title)}</h2><div>${categoriesOf(m).map(c=>`<span class="badge">${safe(c)}</span>`).join('')}</div><p class="detail-description">${safe(m.description||'لا يوجد وصف لهذه المانهوا حالياً.')}</p><div class="card-actions"><button class="main-btn" data-action="favorite" data-id="${safe(m.id)}">♡ إضافة للمفضلة</button><button class="soft-btn" data-action="follow" data-id="${safe(m.id)}">متابعة العمل</button></div></div></div><div class="detail-chapters"><div class="section-title"><h2>فصول المانهوا</h2><small>${chapters.filter(c=>String(c.mangaId)===String(id)).length} فصل</small></div><div id="detailChapterList"></div></div>`;
-const list=chapters.filter(c=>String(c.mangaId)===String(id)).sort((a,b)=>chapterNumber(a.title)-chapterNumber(b.title));
-$('detailChapterList').innerHTML=list.length?list.map(c=>`<div class="chapter-item"><strong>${safe(c.title)}</strong><button class="main-btn" data-action="read" data-id="${safe(c.id)}">قراءة الفصل</button></div>`).join(''):'<div class="empty">ماكو فصول مضافة لهذه المانهوا بعد.</div>';
-$('library').hidden=true;
-$('updates').hidden=true;
-$('featuredGrid').parentElement.hidden=true;
-$('mangaDetails').hidden=false;
-$('mangaDetails').scrollIntoView({behavior:'smooth'});
-}
+function openMangaDetails(id){const m=manga.find(x=>String(x.id)===String(id));if(!m)return;detailsManga=m;$('detailsContent').innerHTML=`<div class="detail-hero"><div>${m.cover?`<img class="detail-cover" src="${safe(m.cover)}" alt="${safe(m.title)}" onerror="imageFallback(this)">`:'<div class="cover-empty">✦</div>'}</div><div><h2>${safe(m.title)}</h2><div>${categoriesOf(m).map(c=>`<span class="badge">${safe(c)}</span>`).join('')}</div><p class="detail-description">${safe(m.description||'لا يوجد وصف لهذه المانهوا حالياً.')}</p><div class="card-actions"><button class="main-btn" data-action="favorite" data-id="${safe(m.id)}">♡ إضافة للمفضلة</button><button class="soft-btn" data-action="follow" data-id="${safe(m.id)}">متابعة العمل</button></div></div></div><div class="detail-chapters"><div class="section-title"><h2>فصول المانهوا</h2><small>${chapters.filter(c=>String(c.mangaId)===String(id)).length} فصل</small></div><div id="detailChapterList"></div></div>`;const list=chapters.filter(c=>String(c.mangaId)===String(id)).sort((a,b)=>chapterNumber(a.title)-chapterNumber(b.title));$('detailChapterList').innerHTML=list.length?list.map(c=>`<div class="chapter-item"><strong>${safe(c.title)}</strong><button class="main-btn" data-action="read" data-id="${safe(c.id)}">قراءة الفصل</button></div>`).join(''):'<div class="empty">ماكو فصول مضافة لهذه المانهوا بعد.</div>';$('library').hidden=true;$('updates').hidden=true;$('featuredGrid').parentElement.hidden=true;$('mangaDetails').hidden=false;$('mangaDetails').scrollIntoView({behavior:'smooth'})}
 function chapterNumber(c){const n=String(c).match(/\d+(?:\.\d+)?/);return n?Number(n[0]):0}
-function backToLibrary(){
-setHomeDecorations(true);
-$('mangaDetails').hidden=true;
-$('library').hidden=false;
-$('updates').hidden=false;
-$('featuredGrid').parentElement.hidden=false;
-$('library').scrollIntoView({behavior:'smooth'});
-}
+function backToLibrary(){$('mangaDetails').hidden=true;$('library').hidden=false;$('updates').hidden=false;$('featuredGrid').parentElement.hidden=false;$('library').scrollIntoView({behavior:'smooth'})}
 function fillMangaSelect(){$('chapterManga').innerHTML=manga.map(m=>`<option value="${safe(m.id)}">${safe(m.title)}</option>`).join('')}
 function renderAdminLists(){if(!isAdmin())return;$('adminMangaList').innerHTML=manga.map(m=>`<div class="admin-row"><span>${safe(m.title)}</span><span><button class="soft-btn" data-action="edit-manga" data-id="${safe(m.id)}">تعديل</button><button class="danger-btn" data-action="delete-manga" data-id="${safe(m.id)}">حذف</button></span></div>`).join('')||'<div class="empty">لا توجد مانهوا.</div>';$('adminChapterList').innerHTML=chapters.map(c=>`<div class="admin-row"><span>${safe(c.title)}</span><span><button class="soft-btn" data-action="edit-chapter" data-id="${safe(c.id)}">تعديل</button><button class="danger-btn" data-action="delete-chapter" data-id="${safe(c.id)}">حذف</button></span></div>`).join('')||'<div class="empty">لا توجد فصول.</div>'}
 async function uploadFile(file){if(!currentUser)throw new Error('سجّلي الدخول أولاً.');const ext=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'');const path=`${currentUser.id}/${crypto.randomUUID()}.${ext}`;const{error}=await db.storage.from(BUCKET).upload(path,file,{cacheControl:'3600',upsert:false,contentType:file.type});if(error)throw error;return db.storage.from(BUCKET).getPublicUrl(path).data.publicUrl}
@@ -419,29 +182,8 @@ async function saveChapter(){if(!isAdmin())return status('adminStatus','ما ع�
 function editChapter(id){const c=chapters.find(x=>String(x.id)===String(id));if(!c)return;editingChapter=c;$('chapterManga').value=c.mangaId;$('chapterTitle').value=c.title;$('chapterFormTitle').textContent='تعديل الفصل';$('saveChapterBtn').textContent='حفظ التعديل';$('cancelChapterEdit').hidden=false;openAdmin();showAdminTab('chaptersAdmin')}
 function resetChapterForm(){editingChapter=null;$('chapterTitle').value='';$('chapterFiles').value='';$('mergeFiles').value='';mergedFiles=[];$('chapterFormTitle').textContent='إضافة فصل';$('saveChapterBtn').textContent='إضافة الفصل';$('cancelChapterEdit').hidden=true}
 async function deleteChapter(id){if(!isAdmin()||!confirm('متأكدة من حذف هذا الفصل؟'))return;const{error}=await db.from('chapters').delete().eq('id',id);if(error){status('adminStatus','تعذر الحذف: '+error.message);return}status('adminStatus','تم حذف الفصل.');await loadChapters()}
-async function openReader(id){
-const ch=chapters.find(c=>String(c.id)===String(id));
-if(!ch)return;
-setHomeDecorations(false);
-currentChapter=ch;
-$('floatingMaki').style.display='none';
-const list=chapters.filter(c=>String(c.mangaId)===String(ch.mangaId)).sort((a,b)=>chapterNumber(a.title)-chapterNumber(b.title));
-$('readerTitle').textContent=`${manga.find(m=>String(m.id)===String(ch.mangaId))?.title||''} — ${ch.title}`;
-$('readerImages').innerHTML=ch.pages.length?ch.pages.map((url,i)=>`<img src="${safe(url)}" alt="صفحة ${i+1}" loading="${i<2?'eager':'lazy'}">`).join(''):'<div class="empty">هذا الفصل لا يحتوي صفحات.</div>';
-const index=list.findIndex(c=>String(c.id)===String(ch.id));
-const prev=list[index-1],next=list[index+1];
-['prevChapter','prevChapterBottom'].forEach(id=>{$(id).disabled=!prev;$(id).onclick=()=>prev&&openReader(prev.id)});
-['nextChapter','nextChapterBottom'].forEach(id=>{$(id).disabled=!next;$(id).onclick=()=>next&&openReader(next.id)});
-['backToDetails','backToDetailsBottom'].forEach(id=>$(id).onclick=()=>{closeReader();openMangaDetails(ch.mangaId)});
-$('reader').classList.add('show');
-$('reader').scrollIntoView({behavior:'smooth'});
-if(currentUser){const{error}=await db.from('reading_history').upsert({user_id:currentUser.id,chapter_id:ch.id,read_at:new Date().toISOString()},{onConflict:'user_id,chapter_id'});if(error)console.error(error);await loadHistory()}
-}
-function closeReader(){
-$('reader').classList.remove('show');
-$('floatingMaki').style.display='flex';
-setHomeDecorations($('mangaDetails').hidden);
-}
+async function openReader(id){const ch=chapters.find(c=>String(c.id)===String(id));if(!ch)return;currentChapter=ch;$('floatingMaki').style.display='none';const list=chapters.filter(c=>String(c.mangaId)===String(ch.mangaId)).sort((a,b)=>chapterNumber(a.title)-chapterNumber(b.title));$('readerTitle').textContent=`${manga.find(m=>String(m.id)===String(ch.mangaId))?.title||''} — ${ch.title}`;$('readerImages').innerHTML=ch.pages.length?ch.pages.map((url,i)=>`<img src="${safe(url)}" alt="صفحة ${i+1}" loading="${i<2?'eager':'lazy'}" onerror="imageFallback(this)">`).join(''):'<div class="empty">هذا الفصل لا يحتوي صفحات.</div>';const index=list.findIndex(c=>String(c.id)===String(ch.id));const prev=list[index-1],next=list[index+1];['prevChapter','prevChapterBottom'].forEach(id=>{$(id).disabled=!prev;$(id).onclick=()=>prev&&openReader(prev.id)});['nextChapter','nextChapterBottom'].forEach(id=>{$(id).disabled=!next;$(id).onclick=()=>next&&openReader(next.id)});['backToDetails','backToDetailsBottom'].forEach(id=>$(id).onclick=()=>{closeReader();openMangaDetails(ch.mangaId)});$('reader').classList.add('show');$('reader').scrollIntoView({behavior:'smooth'});if(currentUser){const{error}=await db.from('reading_history').upsert({user_id:currentUser.id,chapter_id:ch.id,read_at:new Date().toISOString()},{onConflict:'user_id,chapter_id'});if(error)console.error(error);await loadHistory()}}
+function closeReader(){$('reader').classList.remove('show');$('floatingMaki').style.display='flex'}
 async function toggleRelation(table,id){if(!currentUser){openAccount();return}const{data,error}=await db.from(table).select('id').eq('user_id',currentUser.id).eq('manhwa_id',id).maybeSingle();if(error){alert(error.message);return}if(data){const result=await db.from(table).delete().eq('id',data.id);if(result.error){alert(result.error.message);return}}else{const result=await db.from(table).insert({user_id:currentUser.id,manhwa_id:id});if(result.error){alert(result.error.message);return}}if(table==='favorites')await loadFavorites();alert(data?'تمت الإزالة من القائمة.':'تمت الإضافة بنجاح.')}
 async function loadFavorites(){if(!currentUser)return;const{data,error}=await db.from('favorites').select('manhwa_id').eq('user_id',currentUser.id);if(error){$('favoritesGrid').innerHTML='<div class="empty">تعذر تحميل المفضلة.</div>';return}const ids=(data||[]).map(x=>String(x.manhwa_id)),list=manga.filter(m=>ids.includes(String(m.id)));$('favoritesGrid').innerHTML=list.length?list.map(card).join(''):'<div class="empty">ما ضفتي مانهوا للمفضلة بعد.</div>'}
 async function loadHistory(){if(!currentUser)return;const{data,error}=await db.from('reading_history').select('chapter_id,read_at').eq('user_id',currentUser.id).order('read_at',{ascending:false}).limit(30);if(error)return;const rows=(data||[]).map(x=>({chapter:chapters.find(c=>String(c.id)===String(x.chapter_id)),at:x.read_at})).filter(x=>x.chapter);$('historyList').innerHTML=rows.length?rows.map(x=>`<div class="chapter-item"><span>${safe(x.chapter.title)} <small class="tiny">${new Date(x.at).toLocaleString('ar-IQ')}</small></span><button class="main-btn" data-action="read" data-id="${safe(x.chapter.id)}">متابعة القراءة</button></div>`).join(''):'<div class="empty">سجل القراءة فارغ حالياً.</div>'}
@@ -454,22 +196,52 @@ const IMAGE_SETTINGS_KEY='image_settings';
 const imageDefaults={hero:'maki-hero.png',mascot:'maki-mascot.png',floatingMascot:'maki-floating.png',background:'',footer:''};
 let imageSettings={};
 async function readImageSettings(){
-const{data,error}=await db.from('site_settings').select('value').eq('key',IMAGE_SETTINGS_KEY).maybeSingle();
-if(error){console.warn('تعذر تحميل إعدادات الصور المشتركة:',error.message);imageSettings={};return}
-try{imageSettings=data?.value?(typeof data.value==='string'?JSON.parse(data.value):data.value):{}}catch{imageSettings={}}
+  const {data,error}=await db.from('site_settings').select('value').eq('key',IMAGE_SETTINGS_KEY).maybeSingle();
+  if(error){console.warn('تعذر تحميل إعدادات الصور المشتركة:',error.message);imageSettings={};return}
+  try{imageSettings=data?.value?(typeof data.value==='string'?JSON.parse(data.value):data.value):{}}catch{imageSettings={}}
 }
 function applyImageSettings(){
-const hero=document.querySelector('.hero-frame'),mascot=$('makiMascot'),floating=$('floatingMakiImage'),footer=$('siteFooter');
-hero.style.backgroundImage=imageSettings.hero?`linear-gradient(90deg,rgba(55,20,35,.02),rgba(55,20,35,.18) 42%,rgba(35,12,25,.56) 100%),linear-gradient(0deg,rgba(35,12,25,.35) 0%,transparent 70%),url("${imageSettings.hero}"),radial-gradient(ellipse at 35% 30%,#f4bfd0,#fff0f5 70%)`:'';
-mascot.style.display='block';
-floating.style.display='block';
-mascot.src=imageSettings.mascot||imageDefaults.mascot;
-floating.src=imageSettings.floatingMascot||imageDefaults.floatingMascot;
-mascot.onerror=()=>console.error('تعذر تحميل صورة ركن القراءة:',mascot.src);
-floating.onerror=()=>console.error('تعذر تحميل صورة ماكي العائمة:',floating.src);
-document.body.style.backgroundImage=imageSettings.background?`linear-gradient(#fff5f8dd,#fff5f8e8),url("${imageSettings.background}")`:'';
-document.body.style.backgroundAttachment=imageSettings.background?'fixed':'';
-document.body.style.backgroundSize=imageSettings.background?'cover':'';
-footer.style.backgroundImage=imageSettings.footer?`linear-gradient(#fff5f8bb,#fff5f8e8),url("${imageSettings.footer}")`:'';
-footer.style.backgroundSize=imageSettings.footer?'cover':'';
-footer.style.backgroundPosition='center';
+  const hero=document.querySelector('.hero-frame'),mascot=$('makiMascot'),floating=$('floatingMakiImage'),footer=$('siteFooter');
+  hero.style.backgroundImage=imageSettings.hero?`linear-gradient(90deg,rgba(8,5,10,.04),rgba(8,5,10,.25) 42%,#0b070d 100%),linear-gradient(0deg,#0b070d 0%,transparent 70%),url("${imageUrl(imageSettings.hero)}"),radial-gradient(ellipse at 35% 30%,#76213e,#170914 70%)`:'';
+  mascot.style.display='block';
+  floating.style.display='block';
+  mascot.src=imageUrl(imageSettings.mascot||imageDefaults.mascot);
+  floating.src=imageUrl(imageSettings.floatingMascot||imageDefaults.floatingMascot);
+  mascot.onerror=()=>console.error('تعذر تحميل صورة ركن القراءة:',mascot.src);
+  floating.onerror=()=>console.error('تعذر تحميل صورة ماكي العائمة:',floating.src);
+  document.body.style.backgroundImage=imageSettings.background?`linear-gradient(#080609d9,#080609e8),url("${imageUrl(imageSettings.background)}")`:'';
+  document.body.style.backgroundAttachment=imageSettings.background?'fixed':'';
+  document.body.style.backgroundSize=imageSettings.background?'cover':'';
+  footer.style.backgroundImage=imageSettings.footer?`linear-gradient(#080609bb,#080609e8),url("${imageUrl(imageSettings.footer)}")`:'';
+  footer.style.backgroundSize=imageSettings.footer?'cover':'';
+  footer.style.backgroundPosition='center';
+  updateImagePreviews();
+}
+function updateImagePreviews(){['hero','mascot','floatingMascot','background','footer'].forEach(k=>{const p=$('preview-'+k);if(!p)return;const url=imageUrl(imageSettings[k]||imageDefaults[k]);p.innerHTML=url?`<img src="${safe(url)}" alt="معاينة الصورة" onerror="imageFallback(this)">`:'ماكو صورة مخصصة حالياً'})}
+async function saveSharedImageSettings(){
+  const {error}=await db.from('site_settings').upsert({key:IMAGE_SETTINGS_KEY,value:imageSettings,updated_at:new Date().toISOString()},{onConflict:'key'});
+  if(error)throw error;
+}
+async function installSiteImage(key){
+  if(!isAdmin())return status('status-'+key,'ما عندج صلاحية الإدارة.');
+  const input=$('file-'+key),file=input.files[0];
+  if(!file){status('status-'+key,'اختاري صورة من جهازج أولاً.');return}
+  if(!file.type.startsWith('image/')){status('status-'+key,'الملف المختار مو صورة.');return}
+  status('status-'+key,'جاري رفع الصورة...');
+  try{const url=await uploadFile(file);imageSettings[key]=url;await saveSharedImageSettings();applyImageSettings();input.value='';status('status-'+key,'تم تركيب الصورة وحفظها للجميع.')}
+  catch(e){status('status-'+key,'تعذر الحفظ: '+e.message)}
+}
+async function resetSiteImage(key){
+  if(!isAdmin())return;
+  const previous=imageSettings[key];delete imageSettings[key];
+  try{await saveSharedImageSettings();applyImageSettings();$('file-'+key).value='';status('status-'+key,'رجعت الصورة الافتراضية للجميع.')}
+  catch(e){if(previous)imageSettings[key]=previous;status('status-'+key,'تعذر الحفظ: '+e.message)}
+}
+document.querySelectorAll('[data-install-image]').forEach(b=>b.addEventListener('click',()=>installSiteImage(b.dataset.installImage)));
+document.querySelectorAll('[data-reset-image]').forEach(b=>b.addEventListener('click',()=>resetSiteImage(b.dataset.resetImage)));
+['hero','mascot','floatingMascot','background','footer'].forEach(k=>$('file-'+k).addEventListener('change',()=>{const f=$('file-'+k).files[0];if(!f)return;const u=URL.createObjectURL(f);$('preview-'+k).innerHTML=`<img src="${u}" alt="معاينة الصورة المختارة">`;$('status-'+k).textContent='الصورة جاهزة. اضغطي تركيب الصورة حتى تنرفع للموقع.'}));
+
+document.addEventListener('click',async e=>{const open=e.target.closest('[data-open-manga]');if(open){e.preventDefault();openMangaDetails(open.dataset.openManga);return}const b=e.target.closest('[data-action]');if(!b)return;const id=b.dataset.id;switch(b.dataset.action){case'show':openMangaDetails(id);break;case'read':await openReader(id);break;case'favorite':await toggleRelation('favorites',id);break;case'follow':await toggleRelation('follows',id);break;case'edit-manga':editManga(id);break;case'delete-manga':await deleteManga(id);break;case'edit-chapter':editChapter(id);break;case'delete-chapter':await deleteChapter(id);break;case'read-notif':if(currentUser){const{error}=await db.from('notifications').update({is_read:true}).eq('id',id).eq('user_id',currentUser.id);if(error)alert(error.message);await loadNotifications()}break}});
+$('searchInput').addEventListener('input',renderManga);document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.filter;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));renderManga()}));
+document.querySelectorAll('[data-admin-tab]').forEach(b=>b.addEventListener('click',()=>showAdminTab(b.dataset.adminTab)));
+$('signInBtn').onclick=signIn;$('signUpBtn').onclick=signUp;$('signOutBtn').onclick=signOut;$('closeAccount').onclick=closeAccount;$('refreshAccount').onclick=refreshPersonal;$('saveMangaBtn').onclick=saveManga;$('saveChapterBtn').onclick=saveChapter;$('cancelMangaEdit').onclick=resetMangaForm;$('cancelChapterEdit').onclick=resetChapterForm;$('closeReader').onclick=closeReader;$('mergeUploadBtn').onclick=mergeSelectedImages;$('bac
