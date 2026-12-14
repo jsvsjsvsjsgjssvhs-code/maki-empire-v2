@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -27,8 +26,7 @@ nav a:hover,.nav-button:hover{background:#ffe0ec;border-color:var(--bright);colo
 .hero p{font-size:12px;color:#89536c;margin:5px 0 14px}
 .main-btn{border:1px solid #e875a2;border-radius:12px;padding:9px 15px;background:linear-gradient(135deg,#e875a2,#c94c80);color:white;font-weight:800;font-size:12px;box-shadow:0 4px 13px #d94c8333}
 .main-btn:hover{filter:brightness(1.08)}
-.soft-btn{border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:#fff0f6;color:#71334f;font-size:12px}
-.soft-btn:hover{background:#ffe1ed;border-color:var(--bright)}
+.soft-btn{border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:#fff0f6;color:#71334f;font-size:12px}.soft-btn:hover{background:#ffe1ed;border-color:var(--bright)}
 .danger-btn{border:1px solid #e9a4bd;border-radius:12px;padding:8px 12px;background:#fff0f3;color:#a8325b;font-size:12px}
 main{max-width:1200px;margin:auto;padding:0 20px 50px}
 .section{margin:25px 0 35px;scroll-margin-top:90px}
@@ -54,11 +52,9 @@ main{max-width:1200px;margin:auto;padding:0 20px 50px}
 .manga-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
 .manga-card{overflow:hidden;background:linear-gradient(145deg,#fff,#fff0f6);border:1px solid var(--line);border-radius:17px;transition:.2s}
 .manga-card:hover{transform:translateY(-3px);border-color:var(--bright);box-shadow:0 8px 22px #d94c831c}
-.cover{height:230px;background:#ffeaf2;overflow:hidden;cursor:pointer}
-.cover img{width:100%;height:100%;object-fit:cover;display:block}
+.cover{height:230px;background:#ffeaf2;overflow:hidden}.cover img{width:100%;height:100%;object-fit:cover;display:block}
 .cover-empty{height:100%;display:flex;align-items:center;justify-content:center;color:#d4779c;font-size:35px}
-.card-info{padding:12px}.card-info h3{font-size:14px;margin:0 0 5px;color:#71334f}
-.card-info p{font-size:11px;color:var(--muted);line-height:1.8}
+.card-info{padding:12px}.card-info h3{font-size:14px;margin:0 0 5px;color:#71334f}.card-info p{font-size:11px;color:var(--muted);line-height:1.8}
 .card-actions{display:flex;gap:6px;flex-wrap:wrap}.card-actions button{font-size:10px;padding:7px 9px}
 .badge{display:inline-block;background:#ffe5ef;color:#a33c69;border:1px solid #f2bfd3;border-radius:20px;padding:2px 8px;font-size:10px;margin:2px}
 .empty{padding:25px;text-align:center;color:#a66c85;border:1px dashed #e9b5ca;border-radius:14px;grid-column:1/-1;font-size:12px}
@@ -103,23 +99,31 @@ footer .logo{font-size:18px}
 .detail-cover{width:100%;max-height:330px;object-fit:cover;border-radius:12px}
 .detail-description{line-height:2;color:#89536c;font-size:13px;white-space:pre-wrap}
 .detail-chapters{margin-top:20px}.detail-chapters .chapter-item{margin-bottom:8px}
-.back-row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.merge-note{font-size:11px;color:#a66c85;line-height:1.8}
-button:disabled{opacity:.4;cursor:not-allowed}#siteFooter{background-position:center;background-size:cover}
-.manga-stats{display:flex;gap:10px;flex-wrap:wrap;margin:9px 0;color:#9b5272;font-size:10px}
-.manga-stats span{background:#fff0f6;border:1px solid #f2bfd3;border-radius:20px;padding:4px 8px}
-.review-panel{margin-top:18px;padding:17px;background:linear-gradient(135deg,#fff0f6,#fffafd);border:1px solid var(--line);border-radius:17px}
+.back-row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.merge-note{font-size:11px;color:#a66c85;line-height:1.8}
+button:disabled{opacity:.4;cursor:not-allowed}
+#siteFooter{background-position:center;background-size:cover}
+
+/* إضافات المشاهدات والتقييمات والتعليقات */
+.manga-stats{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 10px}
+.stat-chip{display:inline-flex;align-items:center;gap:4px;background:#fff0f6;border:1px solid #f2bfd3;color:#9e456b;border-radius:20px;padding:4px 8px;font-size:10px}
+.review-panel{margin-top:18px;padding:18px;background:linear-gradient(135deg,#fff0f6,#fffafd);border:1px solid var(--line);border-radius:17px}
 .review-panel h3{margin:0 0 12px;color:#d94c83;font-size:16px}
-.review-summary{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px}
-.review-summary span{background:#ffe5ef;border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:12px}
-.rating-form{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.rating-form select{width:auto;min-width:100px}
-.comment-form{margin-top:14px}
-.comment-form textarea{min-height:90px;resize:vertical}
-.comment-item{padding:12px;margin-top:9px;background:#fffafd;border:1px solid var(--line);border-radius:12px}
-.comment-head{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:7px}
-.comment-name{font-weight:900;color:#9e315f;font-size:12px}
-.comment-content{font-size:12px;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere}
+.review-summary{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}
+.review-summary .stat-chip{font-size:12px;padding:7px 11px}
+.rating-form,.comment-form{background:#fffafd;border:1px solid var(--line);border-radius:13px;padding:13px;margin:12px 0}
+.rating-form label,.comment-form label{display:block;font-size:12px;font-weight:800;margin-bottom:7px;color:#8f3d65}
+.rating-select{width:100%;max-width:180px;padding:9px;border:1px solid var(--line);border-radius:10px;background:#fff5fa;color:#71334f}
+.comment-form textarea{width:100%;min-height:90px;resize:vertical;padding:11px;border:1px solid var(--line);border-radius:11px;background:#fffafd;color:#71334f;font-size:12px;outline:none}
+.comment-form textarea:focus{border-color:var(--bright)}
+.comment-list{display:grid;gap:9px;margin-top:14px}
+.comment-item{padding:12px;background:#fffafd;border:1px solid var(--line);border-radius:12px}
+.comment-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:7px}
+.comment-author{font-size:12px;font-weight:900;color:#9e315f}
+.comment-date{font-size:10px;color:#a66c85}
+.comment-content{font-size:12px;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere;color:#71334f}
 .comment-delete{font-size:10px;padding:5px 8px}
+.rating-note{font-size:10px;color:#a66c85;margin:7px 0}
 @media(max-width:700px){
 .hero{padding:0 8px;margin:12px auto 22px}.hero-frame{min-height:275px;background-position:38% center}
 .topbar{justify-content:center;padding:10px 12px}.logo{font-size:19px}
@@ -131,11 +135,13 @@ main{padding:0 12px 40px}.section{margin:22px 0 30px}.section-title h2{font-size
 #floatingMaki{width:140px;left:5px;bottom:7px}#floatingMakiImage{width:132px;height:158px}
 .maki-bubble{font-size:9px;padding:6px 7px;border-radius:10px}.maki-bubble:after{width:9px;height:9px;bottom:-6px}
 .manga-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cover{height:190px}
-.card-info{padding:9px}.card-info h3{font-size:12px}.card-info p{font-size:10px}.card-actions button{font-size:9px;padding:6px}
-.admin-grid{grid-template-columns:1fr}.admin-row{align-items:flex-start;flex-direction:column}
-.chapter-item{font-size:10px}.image-slots{grid-template-columns:1fr}
-.detail-hero{grid-template-columns:1fr}.detail-cover{max-width:230px;margin:auto}
-.reader{padding:8px}.reader-controls button{font-size:10px;padding:7px}
+.card-info{padding:9px}.card-info h3{font-size:12px}.card-info p{font-size:10px}
+.card-actions button{font-size:9px;padding:6px}.admin-grid{grid-template-columns:1fr}
+.admin-row{align-items:flex-start;flex-direction:column}.chapter-item{font-size:10px}
+.image-slots{grid-template-columns:1fr}.detail-hero{grid-template-columns:1fr}
+.detail-cover{max-width:230px;margin:auto}.reader{padding:8px}
+.reader-controls button{font-size:10px;padding:7px}
+.review-panel{padding:12px}.review-summary .stat-chip{font-size:10px}
 }
 @media(min-width:701px){.mascot{width:100%;max-width:1400px;height:620px}#floatingMaki{width:190px}#floatingMakiImage{width:180px;height:215px}.maki-bubble{font-size:13px}}
 </style>
@@ -180,6 +186,7 @@ main{padding:0 12px 40px}.section{margin:22px 0 30px}.section-title h2{font-size
 <div id="floatingMaki"><div class="maki-bubble">هلا! تعالي نقرأ سوه ♡ !</div><img id="floatingMakiImage" src="maki-floating.png" alt="ماكي العائمة"></div>
 <footer id="siteFooter"><div class="logo">♛ ماكي <span>الإمبراطورية</span></div><p>كل حكاية تترك أثراً... وكل فصل يفتح عالماً جديداً.</p><p>© ماكي الإمبراطورية</p></footer>
 <div class="modal" id="accountModal"><div class="modal-box"><button class="close-btn" id="closeAccount">×</button><h2>♛ حساب الإمبراطورية</h2><div id="loggedOut"><input class="field" id="email" type="email" placeholder="البريد الإلكتروني"><input class="field" id="password" type="password" placeholder="كلمة المرور"><button class="main-btn" id="signInBtn">تسجيل الدخول</button><button class="soft-btn" id="signUpBtn">إنشاء حساب</button></div><div id="loggedIn" hidden><p id="userEmail"></p><div class="account-tools"><button class="soft-btn" id="refreshAccount">تحديث البيانات</button><button class="main-btn" id="signOutBtn">تسجيل الخروج</button></div></div><p class="status" id="accountStatus"></p></div></div>
+
 <script>
 'use strict';
 const SUPABASE_URL='https://iikzgiainkyhmrkalhey.supabase.co';
@@ -190,120 +197,153 @@ let manga=[],chapters=[],currentUser=null,filter='الكل',editingManga=null,ed
 let mangaStats={};
 const isAdmin=()=>currentUser?.app_metadata?.role==='admin'||currentUser?.user_metadata?.role==='admin'||currentUser?.app_metadata?.is_admin===true||currentUser?.user_metadata?.is_admin===true;
 const status=(id,msg)=>$(id).textContent=msg;
+
 function normalizeManga(r){let cats=r.categories??r.category??r.genre??'عام';if(Array.isArray(cats))cats=cats.join(',');return{id:r.id,title:r.title??r.name??'مانهوا بدون اسم',category:String(cats),cover:r.cover_url??r.cover??r.image_url??'',description:r.description??''}}
 function normalizeChapter(r){let pages=r.pages??r.images??[];if(typeof pages==='string'){try{pages=JSON.parse(pages)}catch{pages=pages.split(/\r?\n/)}}if(!Array.isArray(pages))pages=[];return{id:r.id,mangaId:r.manhwa_id,title:r.title??r.name??'فصل',pages,createdAt:r.created_at??r.createdAt??null}}
 function categoriesOf(m){return String(m.category||'عام').split(',').map(x=>x.trim()).filter(Boolean)}
-function formatDate(value){if(!value)return'التاريخ غير متوفر';const d=new Date(value);return Number.isNaN(d.getTime())?'التاريخ غير متوفر':d.toLocaleDateString('ar-IQ',{year:'numeric',month:'2-digit',day:'2-digit'})}
+function formatChapterDate(value){if(!value)return'تاريخ غير متوفر';const d=new Date(value);return Number.isNaN(d.getTime())?'تاريخ غير متوفر':d.toLocaleDateString('ar-IQ')}
+function formatDateTime(value){if(!value)return'تاريخ غير متوفر';const d=new Date(value);return Number.isNaN(d.getTime())?'تاريخ غير متوفر':d.toLocaleString('ar-IQ')}
+function getStats(id){return mangaStats[String(id)]||{views:0,average:0,ratingsCount:0,commentsCount:0}}
+function statsHTML(id){const s=getStats(id);return `<div class="manga-stats"><span class="stat-chip">👁 ${Number(s.views||0).toLocaleString('ar-IQ')} مشاهدة</span><span class="stat-chip">⭐ ${Number(s.average||0).toFixed(1)} / 10 (${Number(s.ratingsCount||0).toLocaleString('ar-IQ')})</span><span class="stat-chip">💬 ${Number(s.commentsCount||0).toLocaleString('ar-IQ')} تعليق</span></div>`}
+
 function openAccount(){$('accountModal').classList.add('show')}
 function closeAccount(){$('accountModal').classList.remove('show')}
 function openAdmin(){if(!isAdmin())return;$('management').hidden=false;$('management').scrollIntoView({behavior:'smooth'});showAdminTab('chaptersAdmin')}
 function showAdminTab(id){document.querySelectorAll('.admin-pane').forEach(p=>p.hidden=p.id!==id);document.querySelectorAll('.admin-tab').forEach(b=>b.classList.toggle('active',b.dataset.adminTab===id))}
-function updateAccountUI(){const logged=!!currentUser;$('loggedOut').hidden=logged;$('loggedIn').hidden=!logged;$('userEmail').textContent=logged?currentUser.email:'';$('management').hidden=!isAdmin();$('adminNav').hidden=!isAdmin();$('notifications').hidden=!logged;if(!logged){$('favoritesGrid').innerHTML='<div class="empty">سجّلي الدخول لعرض مفضلتج.</div>';$('historyList').innerHTML='<div class="empty">سجّلي الدخول لعرض سجل القراءة.</div>';$('notificationsList').innerHTML=''}if(isAdmin())renderAdminLists()}
+function updateAccountUI(){const logged=!!currentUser;$('loggedOut').hidden=logged;$('loggedIn').hidden=!logged;$('userEmail').textContent=logged?currentUser.email:'';$('management').hidden=!isAdmin();$('adminNav').hidden=!isAdmin();$('notifications').hidden=!logged;if(!logged){$('favoritesGrid').innerHTML='<div class="empty">سجّلي الدخول لعرض مفضلتج.</div>';$('historyList').innerHTML='<div class="empty">سجّلي الدخول لعرض سجل القراءة.</div>';$('notificationsList').innerHTML=''}}
 async function loadUser(){const{data,error}=await db.auth.getSession();if(error)console.error(error);currentUser=data.session?.user||null;updateAccountUI()}
 async function signUp(){const email=$('email').value.trim(),password=$('password').value;if(!email||password.length<8){status('accountStatus','أدخلي بريد صحيح وكلمة مرور من 8 أحرف على الأقل.');return}status('accountStatus','جاري إنشاء الحساب...');const{data,error}=await db.auth.signUp({email,password});if(error){status('accountStatus',error.message);return}currentUser=data.user;updateAccountUI();status('accountStatus',data.session?'تم إنشاء الحساب.':'تحققي من بريدج إذا كان تأكيد البريد مفعّلاً.')}
 async function signIn(){const email=$('email').value.trim(),password=$('password').value;status('accountStatus','جاري تسجيل الدخول...');const{data,error}=await db.auth.signInWithPassword({email,password});if(error){status('accountStatus',error.message);return}currentUser=data.user;updateAccountUI();status('accountStatus','تم تسجيل الدخول.');await refreshPersonal()}
-async function signOut(){const{error}=await db.auth.signOut();if(error){status('accountStatus',error.message);return}currentUser=null;updateAccountUI();status('accountStatus','تم تسجيل الخروج.')}
+async function signOut(){const{error}=await db.auth.signOut();if(error){status('accountStatus',error.message);return}currentUser=null;updateAccountUI();status('accountStatus','تم تسجيل الخروج.');if(detailsManga)await renderReviewPanel(detailsManga.id)}
+
 async function loadManga(){const{data,error}=await db.from('manhwa').select('*').order('id',{ascending:false});if(error){$('mangaGrid').innerHTML='<div class="empty">تعذر تحميل المكتبة. تحققي من إعداد جدول manhwa.</div>';console.error(error);return}manga=(data||[]).map(normalizeManga);renderManga();fillMangaSelect();renderAdminLists()}
 async function loadChapters(){const{data,error}=await db.from('chapters').select('*').order('id',{ascending:false});if(error){$('chapterList').innerHTML='<div class="empty">تعذر تحميل الفصول. تحققي من إعداد جدول chapters.</div>';console.error(error);return}chapters=(data||[]).map(normalizeChapter);renderChapters();renderAdminLists()}
 
-/* إحصائيات المشاهدات والتقييمات والتعليقات */
-function statsFor(id){return mangaStats[String(id)]||{views:0,average:0,ratingCount:0,commentCount:0}}
+/* تحميل أرقام المشاهدات والتقييمات والتعليقات */
 async function loadMangaStats(){
-  mangaStats={};
-  manga.forEach(m=>mangaStats[String(m.id)]={views:0,average:0,ratingCount:0,commentCount:0});
-  const ids=manga.map(m=>m.id);
-  if(!ids.length){renderManga();return}
+  const ids=manga.map(m=>String(m.id));
+  const next={};
+  ids.forEach(id=>next[id]={views:0,average:0,ratingsCount:0,commentsCount:0});
+  if(!ids.length){mangaStats=next;return}
   const [viewsRes,ratingsRes,commentsRes]=await Promise.all([
     db.from('manhwa_views').select('manhwa_id,view_count').in('manhwa_id',ids),
-    db.from('manhwa_ratings').select('manhwa_id,rating').in('manhwa_id',ids),
-    db.from('manhwa_comments').select('manhwa_id').in('manhwa_id',ids)
+    db.from('manhwa_ratings').select('manhwa_id,rating'),
+    db.from('manhwa_comments').select('manhwa_id')
   ]);
   if(viewsRes.error)console.warn('تعذر تحميل المشاهدات:',viewsRes.error.message);
+  else (viewsRes.data||[]).forEach(r=>{if(next[String(r.manhwa_id)])next[String(r.manhwa_id)].views=Number(r.view_count)||0});
   if(ratingsRes.error)console.warn('تعذر تحميل التقييمات:',ratingsRes.error.message);
+  else{
+    const sums={};
+    (ratingsRes.data||[]).forEach(r=>{const id=String(r.manhwa_id);if(!next[id])return;if(!sums[id])sums[id]={sum:0,count:0};sums[id].sum+=Number(r.rating)||0;sums[id].count++});
+    Object.entries(sums).forEach(([id,v])=>{next[id].ratingsCount=v.count;next[id].average=v.count? v.sum/v.count:0});
+  }
   if(commentsRes.error)console.warn('تعذر تحميل التعليقات:',commentsRes.error.message);
-  (viewsRes.data||[]).forEach(x=>{if(mangaStats[String(x.manhwa_id)])mangaStats[String(x.manhwa_id)].views=Number(x.view_count)||0});
-  const grouped={};
-  (ratingsRes.data||[]).forEach(x=>{const k=String(x.manhwa_id);if(!grouped[k])grouped[k]=[];grouped[k].push(Number(x.rating)||0)});
-  Object.keys(grouped).forEach(k=>{const values=grouped[k],valid=values.filter(x=>x>=1&&x<=10);if(mangaStats[k]){mangaStats[k].ratingCount=valid.length;mangaStats[k].average=valid.length?valid.reduce((a,b)=>a+b,0)/valid.length:0}});
-  (commentsRes.data||[]).forEach(x=>{if(mangaStats[String(x.manhwa_id)])mangaStats[String(x.manhwa_id)].commentCount++});
-  renderManga();
-  if(detailsManga&& !$('mangaDetails').hidden)refreshDetailsStats(detailsManga.id);
+  else (commentsRes.data||[]).forEach(r=>{const id=String(r.manhwa_id);if(next[id])next[id].commentsCount++});
+  mangaStats=next;
 }
-function statsHTML(id){const s=statsFor(id);return `<div class="manga-stats"><span>◉ ${s.views} مشاهدة</span><span>★ ${s.ratingCount?s.average.toFixed(1):'0.0'} / 10 (${s.ratingCount})</span><span>💬 ${s.commentCount} تعليق</span></div>`}
+async function refreshMangaStats(id){
+  await loadMangaStats();
+  renderManga();
+  if(detailsManga&&String(detailsManga.id)===String(id))await renderReviewPanel(id);
+}
 async function incrementMangaView(id){
-  const{data,error}=await db.rpc('increment_manhwa_view',{p_manhwa_id:String(id)});
+  const{error}=await db.rpc('increment_manhwa_view',{p_manhwa_id:String(id)});
   if(error){console.warn('تعذر تسجيل المشاهدة:',error.message);return}
-  if(!mangaStats[String(id)])mangaStats[String(id)]={views:0,average:0,ratingCount:0,commentCount:0};
-  mangaStats[String(id)].views=Number(data)||mangaStats[String(id)].views+1;
+  await loadMangaStats();
   renderManga();
-}
-async function loadMangaReviews(id){
-  const [ratingsRes,commentsRes,ownRes]=await Promise.all([
-    db.from('manhwa_ratings').select('rating').eq('manhwa_id',id),
-    db.from('manhwa_comments').select('*').eq('manhwa_id',id).order('created_at',{ascending:false}),
-    currentUser?db.from('manhwa_ratings').select('rating').eq('manhwa_id',id).eq('user_id',currentUser.id).maybeSingle():Promise.resolve({data:null,error:null})
-  ]);
-  if(ratingsRes.error)console.warn(ratingsRes.error.message);
-  if(commentsRes.error)console.warn(commentsRes.error.message);
-  const ratings=(ratingsRes.data||[]).map(x=>Number(x.rating)).filter(x=>x>=1&&x<=10);
-  const average=ratings.length?ratings.reduce((a,b)=>a+b,0)/ratings.length:0;
-  const comments=commentsRes.data||[];
-  if(!mangaStats[String(id)])mangaStats[String(id)]={views:0,average:0,ratingCount:0,commentCount:0};
-  Object.assign(mangaStats[String(id)],{average,ratingCount:ratings.length,commentCount:comments.length});
-  const ownRating=ownRes.data?.rating||'';
-  const commentsHTML=comments.length?comments.map(c=>`<div class="comment-item"><div class="comment-head"><span class="comment-name">${safe(c.author_name||'قارئة')} <small class="tiny">· ${formatDate(c.created_at)}</small></span>${currentUser&&c.user_id===currentUser.id?`<button class="danger-btn comment-delete" data-action="delete-comment" data-id="${safe(c.id)}">حذف تعليقي</button>`:''}</div><div class="comment-content">${safe(c.content)}</div></div>`).join(''):'<div class="empty">ماكو تعليقات بعد، كوني أول من يكتب رأيه ♡</div>';
-  const panel=$('reviewPanel');
-  if(!panel||!detailsManga||String(detailsManga.id)!==String(id))return;
-  panel.innerHTML=`<h3>♡ تقييمات وآراء القارئات</h3><div class="review-summary"><span>★ المعدل: <strong>${average?average.toFixed(1):'0.0'} / 10</strong></span><span>عدد التقييمات: <strong>${ratings.length}</strong></span><span>المشاهدات: <strong>${statsFor(id).views}</strong></span><span>التعليقات: <strong>${comments.length}</strong></span></div>
-  <div class="rating-form"><strong>قيّمي المانهوا:</strong><select class="field" id="ratingSelect"><option value="">اختاري من 1 إلى 10</option>${Array.from({length:10},(_,i)=>`<option value="${i+1}" ${Number(ownRating)===i+1?'selected':''}>${i+1} / 10</option>`).join('')}</select><button class="main-btn" data-action="save-rating" data-id="${safe(id)}">إرسال التقييم</button></div>
-  <div class="comment-form"><strong>اكتبي تعليقج:</strong><textarea class="field" id="commentInput" maxlength="1000" placeholder="شاركي رأيج بالمانهوا..."></textarea><div class="tiny">الحد الأقصى 1000 حرف.</div><button class="main-btn" data-action="add-comment" data-id="${safe(id)}">نشر التعليق</button></div>
-  <div style="margin-top:18px"><strong>التعليقات (${comments.length})</strong>${commentsHTML}</div>`;
-}
-async function refreshDetailsStats(id){await loadMangaReviews(id)}
-async function saveRating(id){
-  if(!currentUser){openAccount();return}
-  const rating=Number($('ratingSelect')?.value);
-  if(!Number.isInteger(rating)||rating<1||rating>10){alert('اختاري تقييماً من 1 إلى 10.');return}
-  const{error}=await db.from('manhwa_ratings').upsert({manhwa_id:String(id),user_id:currentUser.id,rating,updated_at:new Date().toISOString()},{onConflict:'manhwa_id,user_id'});
-  if(error){alert('تعذر حفظ التقييم: '+error.message);return}
-  await loadMangaStats();await loadMangaReviews(id);
-}
-async function addComment(id){
-  if(!currentUser){openAccount();return}
-  const input=$('commentInput'),content=(input?.value||'').trim();
-  if(!content){alert('اكتبي تعليقج أولاً.');return}
-  if(content.length>1000){alert('التعليق يجب ألا يتجاوز 1000 حرف.');return}
-  const author=(currentUser.user_metadata?.display_name||currentUser.user_metadata?.name||currentUser.email?.split('@')[0]||'قارئة').toString().slice(0,60);
-  const{error}=await db.from('manhwa_comments').insert({manhwa_id:String(id),user_id:currentUser.id,author_name:author,content});
-  if(error){alert('تعذر نشر التعليق: '+error.message);return}
-  await loadMangaStats();await loadMangaReviews(id);
-}
-async function deleteComment(id){
-  if(!currentUser){openAccount();return}
-  if(!confirm('متأكدة من حذف تعليقج؟'))return;
-  const{error}=await db.from('manhwa_comments').delete().eq('id',id).eq('user_id',currentUser.id);
-  if(error){alert('تعذر حذف التعليق: '+error.message);return}
-  await loadMangaStats();if(detailsManga)await loadMangaReviews(detailsManga.id);
 }
 
-function card(m){const s=statsFor(m.id);return `<article class="manga-card"><div class="cover" data-open-manga="${safe(m.id)}">${m.cover?`<img src="${safe(m.cover)}" alt="${safe(m.title)}" loading="lazy" onerror="this.parentElement.innerHTML='<div class=&quot;cover-empty&quot;>✿</div>'">`:'<div class="cover-empty">✿</div>'}</div><div class="card-info"><h3><a href="#" data-open-manga="${safe(m.id)}">${safe(m.title)}</a></h3><div>${categoriesOf(m).map(c=>`<span class="badge">${safe(c)}</span>`).join('')}</div>${statsHTML(m.id)}<p>${safe(m.description)}</p><div class="card-actions"><button class="main-btn" data-action="show" data-id="${safe(m.id)}">الفصول</button><button class="soft-btn" data-action="favorite" data-id="${safe(m.id)}">♡</button><button class="soft-btn" data-action="follow" data-id="${safe(m.id)}">متابعة</button></div></div></article>`}
+function card(m){return `<article class="manga-card"><div class="cover" data-open-manga="${safe(m.id)}">${m.cover?`<img src="${safe(m.cover)}" alt="${safe(m.title)}" loading="lazy" onerror="this.parentElement.innerHTML='<div class=&quot;cover-empty&quot;>✿</div>'">`:'<div class="cover-empty">✿</div>'}</div><div class="card-info"><h3><a href="#" data-open-manga="${safe(m.id)}">${safe(m.title)}</a></h3><div>${categoriesOf(m).map(c=>`<span class="badge">${safe(c)}</span>`).join('')}</div>${statsHTML(m.id)}<p>${safe(m.description)}</p><div class="card-actions"><button class="main-btn" data-action="show" data-id="${safe(m.id)}">الفصول</button><button class="soft-btn" data-action="favorite" data-id="${safe(m.id)}">♡</button><button class="soft-btn" data-action="follow" data-id="${safe(m.id)}">متابعة</button></div></div></article>`}
 function renderManga(){const q=$('searchInput').value.trim().toLowerCase(),list=manga.filter(m=>m.title.toLowerCase().includes(q)&&(filter==='الكل'||categoriesOf(m).includes(filter)));$('mangaGrid').innerHTML=list.length?list.map(card).join(''):'<div class="empty">ماكو نتائج حالياً.</div>';const featured=manga.slice(0,4);$('featuredGrid').innerHTML=featured.length?featured.map(card).join(''):'<div class="feature-empty">ماكو مانهوا حالياً</div>'}
-function renderChapters(){$('chapterList').innerHTML=chapters.length?chapters.slice(0,20).map(ch=>{const m=manga.find(x=>String(x.id)===String(ch.mangaId));return `<div class="chapter-item"><span><strong>${safe(m?.title||'مانهوا')}</strong> — ${safe(ch.title)} <small class="tiny">· تاريخ الرفع: ${formatDate(ch.createdAt)}</small></span><button class="main-btn" data-action="read" data-id="${safe(ch.id)}">قراءة</button></div>`}).join(''):'<div class="empty">لا توجد تحديثات حالياً.</div>'}
+function renderChapters(){$('chapterList').innerHTML=chapters.length?chapters.slice(0,20).map(ch=>{const m=manga.find(x=>String(x.id)===String(ch.mangaId));return `<div class="chapter-item"><span><strong>${safe(m?.title||'مانهوا')}</strong> — ${safe(ch.title)}<br><small class="tiny">تاريخ الإضافة: ${safe(formatChapterDate(ch.createdAt))}</small></span><button class="main-btn" data-action="read" data-id="${safe(ch.id)}">قراءة</button></div>`}).join(''):'<div class="empty">لا توجد تحديثات حالياً.</div>'}
+
 function showChapters(id){openMangaDetails(id)}
-function openMangaDetails(id){
- const m=manga.find(x=>String(x.id)===String(id));if(!m)return;
- detailsManga=m;
- $('detailsContent').innerHTML=`<div class="detail-hero"><div>${m.cover?`<img class="detail-cover" src="${safe(m.cover)}" alt="${safe(m.title)}" onerror="this.style.display='none'">`:'<div class="cover-empty">✿</div>'}</div><div><h2>${safe(m.title)}</h2><div>${categoriesOf(m).map(c=>`<span class="badge">${safe(c)}</span>`).join('')}</div>${statsHTML(m.id)}<p class="detail-description">${safe(m.description||'لا يوجد وصف لهذه المانهوا حالياً.')}</p><div class="card-actions"><button class="main-btn" data-action="favorite" data-id="${safe(m.id)}">♡ إضافة للمفضلة</button><button class="soft-btn" data-action="follow" data-id="${safe(m.id)}">متابعة العمل</button></div></div></div><div class="review-panel" id="reviewPanel"><div class="empty">جاري تحميل التقييمات والتعليقات...</div></div><div class="detail-chapters"><div class="section-title"><h2>فصول المانهوا</h2><small>${chapters.filter(c=>String(c.mangaId)===String(id)).length} فصل</small></div><div id="detailChapterList"></div></div>`;
- const list=chapters.filter(c=>String(c.mangaId)===String(id)).sort((a,b)=>chapterNumber(a.title)-chapterNumber(b.title));
- $('detailChapterList').innerHTML=list.length?list.map(c=>`<div class="chapter-item"><span><strong>${safe(c.title)}</strong><small class="tiny"> · تاريخ الرفع: ${formatDate(c.createdAt)}</small></span><button class="main-btn" data-action="read" data-id="${safe(c.id)}">قراءة الفصل</button></div>`).join(''):'<div class="empty">ماكو فصول مضافة لهذه المانهوا بعد.</div>';
- $('library').hidden=true;$('updates').hidden=true;$('featuredGrid').parentElement.hidden=true;$('mangaDetails').hidden=false;
- $('mangaDetails').scrollIntoView({behavior:'smooth'});
- incrementMangaView(id);loadMangaReviews(id);
+async function openMangaDetails(id){
+  const m=manga.find(x=>String(x.id)===String(id));if(!m)return;
+  detailsManga=m;
+  $('detailsContent').innerHTML=`<div class="detail-hero"><div>${m.cover?`<img class="detail-cover" src="${safe(m.cover)}" alt="${safe(m.title)}" onerror="this.style.display='none'">`:'<div class="cover-empty">✿</div>'}</div><div><h2>${safe(m.title)}</h2><div>${categoriesOf(m).map(c=>`<span class="badge">${safe(c)}</span>`).join('')}</div>${statsHTML(m.id)}<p class="detail-description">${safe(m.description||'لا يوجد وصف لهذه المانهوا حالياً.')}</p><div class="card-actions"><button class="main-btn" data-action="favorite" data-id="${safe(m.id)}">♡ إضافة للمفضلة</button><button class="soft-btn" data-action="follow" data-id="${safe(m.id)}">متابعة العمل</button></div></div></div><div id="mangaReviewPanel" class="review-panel"><div class="empty">جاري تحميل التقييمات والتعليقات...</div></div><div class="detail-chapters"><div class="section-title"><h2>فصول المانهوا</h2><small>${chapters.filter(c=>String(c.mangaId)===String(id)).length} فصل</small></div><div id="detailChapterList"></div></div>`;
+  const list=chapters.filter(c=>String(c.mangaId)===String(id)).sort((a,b)=>chapterNumber(a.title)-chapterNumber(b.title));
+  $('detailChapterList').innerHTML=list.length?list.map(c=>`<div class="chapter-item"><span><strong>${safe(c.title)}</strong><br><small class="tiny">تاريخ الإضافة: ${safe(formatChapterDate(c.createdAt))}</small></span><button class="main-btn" data-action="read" data-id="${safe(c.id)}">قراءة الفصل</button></div>`).join(''):'<div class="empty">ماكو فصول مضافة لهذه المانهوا بعد.</div>';
+  $('library').hidden=true;$('updates').hidden=true;$('featuredGrid').parentElement.hidden=true;$('mangaDetails').hidden=false;$('mangaDetails').scrollIntoView({behavior:'smooth'});
+  await incrementMangaView(id);
+  await renderReviewPanel(id);
 }
 function chapterNumber(c){const n=String(c).match(/\d+(?:\.\d+)?/);return n?Number(n[0]):0}
-function backToLibrary(){$('mangaDetails').hidden=true;$('library').hidden=false;$('updates').hidden=false;$('featuredGrid').parentElement.hidden=false;$('library').scrollIntoView({behavior:'smooth'});detailsManga=null}
+function backToLibrary(){$('mangaDetails').hidden=true;$('library').hidden=false;$('updates').hidden=false;$('featuredGrid').parentElement.hidden=false;$('library').scrollIntoView({behavior:'smooth'})}
 function fillMangaSelect(){$('chapterManga').innerHTML=manga.map(m=>`<option value="${safe(m.id)}">${safe(m.title)}</option>`).join('')}
-function renderAdminLists(){if(!isAdmin())return;$('adminMangaList').innerHTML=manga.map(m=>`<div class="admin-row"><span>${safe(m.title)}</span><span><button class="soft-btn" data-action="edit-manga" data-id="${safe(m.id)}">تعديل</button><button class="danger-btn" data-action="delete-manga" data-id="${safe(m.id)}">حذف</button></span></div>`).join('')||'<div class="empty">لا توجد مانهوا.</div>';$('adminChapterList').innerHTML=chapters.map(c=>`<div class="admin-row"><span>${safe(c.title)} <small class="tiny">· ${formatDate(c.createdAt)}</small></span><span><button class="soft-btn" data-action="edit-chapter" data-id="${safe(c.id)}">تعديل</button><button class="danger-btn" data-action="delete-chapter" data-id="${safe(c.id)}">حذف</button></span></div>`).join('')||'<div class="empty">لا توجد فصول.</div>'}
+function renderAdminLists(){if(!isAdmin())return;$('adminMangaList').innerHTML=manga.map(m=>`<div class="admin-row"><span>${safe(m.title)}</span><span><button class="soft-btn" data-action="edit-manga" data-id="${safe(m.id)}">تعديل</button><button class="danger-btn" data-action="delete-manga" data-id="${safe(m.id)}">حذف</button></span></div>`).join('')||'<div class="empty">لا توجد مانهوا.</div>';$('adminChapterList').innerHTML=chapters.map(c=>`<div class="admin-row"><span>${safe(c.title)}</span><span><button class="soft-btn" data-action="edit-chapter" data-id="${safe(c.id)}">تعديل</button><button class="danger-btn" data-action="delete-chapter" data-id="${safe(c.id)}">حذف</button></span></div>`).join('')||'<div class="empty">لا توجد فصول.</div>'}
+
+/* عرض التقييمات والتعليقات الخاصة بكل مانهوا */
+async function renderReviewPanel(id){
+  const panel=$('mangaReviewPanel');if(!panel)return;
+  const [ratingsRes,commentsRes]=await Promise.all([
+    db.from('manhwa_ratings').select('rating,user_id').eq('manhwa_id',String(id)),
+    db.from('manhwa_comments').select('id,user_id,author_name,content,created_at').eq('manhwa_id',String(id)).order('created_at',{ascending:false}).limit(100)
+  ]);
+  const ratings=ratingsRes.error?[]:(ratingsRes.data||[]);
+  const comments=commentsRes.error?[]:(commentsRes.data||[]);
+  const sum=ratings.reduce((n,r)=>n+(Number(r.rating)||0),0);
+  const avg=ratings.length?sum/ratings.length:0;
+  const ownRating=currentUser?ratings.find(r=>String(r.user_id)===String(currentUser.id))?.rating:null;
+  const stats=getStats(id);
+  stats.average=avg;stats.ratingsCount=ratings.length;stats.commentsCount=comments.length;
+  panel.innerHTML=`
+    <h3>♡ آراء القرّاء وتقييماتهم</h3>
+    <div class="review-summary">
+      <span class="stat-chip">👁 ${Number(stats.views||0).toLocaleString('ar-IQ')} مشاهدة</span>
+      <span class="stat-chip">⭐ ${avg.toFixed(1)} / 10</span>
+      <span class="stat-chip">عدد التقييمات: ${ratings.length.toLocaleString('ar-IQ')}</span>
+      <span class="stat-chip">💬 ${comments.length.toLocaleString('ar-IQ')} تعليق</span>
+    </div>
+    <div class="rating-form">
+      <label for="mangaRatingSelect">قيّمي المانهوا من 1 إلى 10</label>
+      <select id="mangaRatingSelect" class="rating-select">
+        <option value="">اختاري التقييم</option>
+        ${Array.from({length:10},(_,i)=>{const n=i+1;return `<option value="${n}" ${Number(ownRating)===n?'selected':''}>${n} / 10</option>`}).join('')}
+      </select>
+      <p class="rating-note">${ownRating?'تقييمج الحالي: '+ownRating+' من 10. تكدرين تغيرينه بأي وقت.':'التقييم متاح بعد تسجيل الدخول.'}</p>
+      <button class="main-btn" data-action="rate-manga" data-id="${safe(id)}">${ownRating?'تحديث تقييمي':'إرسال التقييم'}</button>
+    </div>
+    <div class="comment-form">
+      <label for="mangaCommentText">اكتبي تعليقج</label>
+      <textarea id="mangaCommentText" maxlength="1000" placeholder="شاركي رأيج بالمانهوا..."></textarea>
+      <p class="rating-note">الحد الأقصى 1000 حرف.</p>
+      <button class="main-btn" data-action="post-comment" data-id="${safe(id)}">نشر التعليق</button>
+    </div>
+    <h3>التعليقات (${comments.length})</h3>
+    <div class="comment-list">${comments.length?comments.map(c=>`<article class="comment-item"><div class="comment-head"><span class="comment-author">${safe(c.author_name||'قارئة')}</span><span class="comment-date">${safe(formatDateTime(c.created_at))}</span></div><div class="comment-content">${safe(c.content)}</div>${currentUser&&String(c.user_id)===String(currentUser.id)?`<div style="margin-top:8px"><button class="danger-btn comment-delete" data-action="delete-comment" data-id="${safe(c.id)}" data-manga-id="${safe(id)}">حذف تعليقي</button></div>`:''}</article>`).join(''):'<div class="empty">ماكو تعليقات بعد. كوني أول من يكتب رأيه ♡</div>'}</div>`;
+  if(ratingsRes.error)panel.insertAdjacentHTML('beforeend','<p class="rating-note">تعذر تحميل التقييمات حالياً.</p>');
+  if(commentsRes.error)panel.insertAdjacentHTML('beforeend','<p class="rating-note">تعذر تحميل التعليقات حالياً.</p>');
+}
+async function submitMangaRating(id){
+  if(!currentUser){openAccount();alert('سجّلي الدخول حتى تكدرين تقيّمين المانهوا.');return}
+  const select=$('mangaRatingSelect'),n=Number(select?.value);
+  if(!Number.isInteger(n)||n<1||n>10){alert('اختاري تقييماً من 1 إلى 10.');return}
+  const{error}=await db.from('manhwa_ratings').upsert({manhwa_id:String(id),user_id:currentUser.id,rating:n,updated_at:new Date().toISOString()},{onConflict:'manhwa_id,user_id'});
+  if(error){alert('تعذر حفظ التقييم: '+error.message);return}
+  await loadMangaStats();renderManga();await renderReviewPanel(id);
+  alert('تم حفظ تقييمج بنجاح ♡');
+}
+async function submitMangaComment(id){
+  if(!currentUser){openAccount();alert('سجّلي الدخول حتى تكدرين تكتبين تعليق.');return}
+  const field=$('mangaCommentText'),content=(field?.value||'').trim();
+  if(!content){alert('اكتبي التعليق أولاً.');return}
+  if(content.length>1000){alert('التعليق لازم ما يتجاوز 1000 حرف.');return}
+  const author=currentUser.user_metadata?.display_name||currentUser.user_metadata?.name||currentUser.email?.split('@')[0]||'قارئة';
+  const{error}=await db.from('manhwa_comments').insert({manhwa_id:String(id),user_id:currentUser.id,author_name:String(author).slice(0,80),content});
+  if(error){alert('تعذر نشر التعليق: '+error.message);return}
+  await loadMangaStats();renderManga();await renderReviewPanel(id);
+  alert('تم نشر تعليقج بنجاح ♡');
+}
+async function deleteMangaComment(commentId,mangaId){
+  if(!currentUser){openAccount();return}
+  if(!confirm('متأكدة من حذف تعليقج؟'))return;
+  const{error}=await db.from('manhwa_comments').delete().eq('id',commentId).eq('user_id',currentUser.id);
+  if(error){alert('تعذر حذف التعليق: '+error.message);return}
+  await loadMangaStats();renderManga();await renderReviewPanel(mangaId);
+}
+
 async function uploadFile(file){if(!currentUser)throw new Error('سجّلي الدخول أولاً.');const ext=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'');const path=`${currentUser.id}/${crypto.randomUUID()}.${ext}`;const{error}=await db.storage.from(BUCKET).upload(path,file,{cacheControl:'3600',upsert:false,contentType:file.type});if(error)throw error;return db.storage.from(BUCKET).getPublicUrl(path).data.publicUrl}
 function selectedCategories(){const chosen=[...$('newCategories').selectedOptions].map(o=>o.value),extra=$('newCustomCategory').value.trim();if(extra)chosen.push(extra);return[...new Set(chosen)]}
 async function saveManga(){if(!isAdmin())return status('adminStatus','ما عندج صلاحية الإدارة.');const title=$('newTitle').value.trim();if(!title)return status('adminStatus','اكتبي اسم المانهوا.');status('adminStatus','جاري الحفظ...');try{let cover_url=editingManga?.cover||'';const file=$('newCoverFile').files[0];if(file)cover_url=await uploadFile(file);const cats=selectedCategories(),payload={title,category:cats.length?cats.join(', '):'عام',cover_url,description:$('newDescription').value.trim()};const query=editingManga?db.from('manhwa').update(payload).eq('id',editingManga.id):db.from('manhwa').insert(payload);const{error}=await query;if(error)throw error;status('adminStatus',editingManga?'تم تعديل المانهوا.':'تمت إضافة المانهوا.');resetMangaForm();await loadManga();await loadMangaStats()}catch(e){status('adminStatus','تعذر الحفظ: '+e.message)}}
@@ -315,8 +355,8 @@ async function saveChapter(){if(!isAdmin())return status('adminStatus','ما ع�
 function editChapter(id){const c=chapters.find(x=>String(x.id)===String(id));if(!c)return;editingChapter=c;$('chapterManga').value=c.mangaId;$('chapterTitle').value=c.title;$('chapterFormTitle').textContent='تعديل الفصل';$('saveChapterBtn').textContent='حفظ التعديل';$('cancelChapterEdit').hidden=false;openAdmin();showAdminTab('chaptersAdmin')}
 function resetChapterForm(){editingChapter=null;$('chapterTitle').value='';$('chapterFiles').value='';$('mergeFiles').value='';mergedFiles=[];$('chapterFormTitle').textContent='إضافة فصل';$('saveChapterBtn').textContent='إضافة الفصل';$('cancelChapterEdit').hidden=true}
 async function deleteChapter(id){if(!isAdmin()||!confirm('متأكدة من حذف هذا الفصل؟'))return;const{error}=await db.from('chapters').delete().eq('id',id);if(error){status('adminStatus','تعذر الحذف: '+error.message);return}status('adminStatus','تم حذف الفصل.');await loadChapters()}
+
 async function openReader(id){const ch=chapters.find(c=>String(c.id)===String(id));if(!ch)return;currentChapter=ch;$('floatingMaki').style.display='none';const list=chapters.filter(c=>String(c.mangaId)===String(ch.mangaId)).sort((a,b)=>chapterNumber(a.title)-chapterNumber(b.title));$('readerTitle').textContent=`${manga.find(m=>String(m.id)===String(ch.mangaId))?.title||''} — ${ch.title}`;$('readerImages').innerHTML=ch.pages.length?ch.pages.map((url,i)=>`<img src="${safe(url)}" alt="صفحة ${i+1}" loading="${i<2?'eager':'lazy'}" onerror="this.style.display='none'">`).join(''):'<div class="empty">هذا الفصل لا يحتوي صفحات.</div>';const index=list.findIndex(c=>String(c.id)===String(ch.id));const prev=list[index-1],next=list[index+1];['prevChapter','prevChapterBottom'].forEach(id=>{$(id).disabled=!prev;$(id).onclick=()=>prev&&openReader(prev.id)});['nextChapter','nextChapterBottom'].forEach(id=>{$(id).disabled=!next;$(id).onclick=()=>next&&openReader(next.id)});['backToDetails','backToDetailsBottom'].forEach(id=>$(id).onclick=()=>{closeReader();openMangaDetails(ch.mangaId)});$('reader').classList.add('show');$('reader').scrollIntoView({behavior:'smooth'});if(currentUser){const{error}=await db.from('reading_history').upsert({user_id:currentUser.id,chapter_id:ch.id,read_at:new Date().toISOString()},{onConflict:'user_id,chapter_id'});if(error)console.error(error);await loadHistory()}}
 function closeReader(){$('reader').classList.remove('show');$('floatingMaki').style.display='flex'}
-async function toggleRelation(table,id){if(!currentUser){openAccount();return}const{data,error}=await db.from(table).select('id').eq('user_id',currentUser.id).eq('manhwa_id',id).maybeSingle();if(error){alert(error.message);return}if(data){const result=await db.from(table).delete().eq('id',data.id);if(result.error){alert(result.error.message);return}}else{const result=await db.from(table).insert({user_id:currentUser.id,manhwa_id:id});if(result.error){alert(result.error.message);return}}if(table==='favorites')await loadFavorites();alert(data?'تمت الإزالة من القائمة.':'تمت الإضافة بنجاح.')}
-async function loadFavorites(){if(!currentUser)return;const{data,error}=await db.from('favorites').select('manhwa_id').eq('user_id',currentUser.id);if(error){$('favoritesGrid').innerHTML='<div class="empty">تعذر تحميل المفضلة.</div>';return}const ids=(data||[]).map(x=>String(x.manhwa_id)),list=manga.filter(m=>ids.includes(String(m.id)));$('favoritesGrid').innerHTML=list.length?list.map(card).join(''):'<div class="empty">ما ضفتي مانهوا للمفضلة بعد.</div>'}
-async function loadHistory(){if(!currentUser)return;const{data,error}=await db.from('reading_history').select('chapter_id,read_at').eq('user_id',currentUser.id).order('read_at',{ascending:false}).limit(30);if(error)return;const rows=(data||[]).map(x=>({chapter:chapters.find(c=>String(c.id)===String(x.chapter_id)),at:x.read_at})).filter(x=>x.chapter);$('historyList').innerHTML=rows.
+
+async function toggleRelation(table,id){if(!currentUser){openAccount();return}const{data,error}=
