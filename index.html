@@ -167,7 +167,27 @@ async function refreshPersonal(){if(!currentUser)return;await Promise.all([loadF
 /* إعدادات الصور المشتركة */
 const IMAGE_SETTINGS_KEY='image_settings',imageDefaults={hero:'maki-hero.png',mascot:'maki-mascot.png',floatingMascot:'maki-floating.png',background:'',footer:''};let imageSettings={};
 async function readImageSettings(){const{data,error}=await db.from('site_settings').select('value').eq('key',IMAGE_SETTINGS_KEY).maybeSingle();if(error){console.warn(error.message);imageSettings={};return}try{imageSettings=data?.value?(typeof data.value==='string'?JSON.parse(data.value):data.value):{}}catch{imageSettings={}}}
-function applyImageSettings(){const hero=$('heroFrame'),mascot=$('makiMascot'),floating=$('floatingMakiImage'),footer=$('siteFooter'),overlay='linear-gradient(90deg,#fff5fa08,#fff5fadd)';hero.style.backgroundImage=imageSettings.hero?`${overlay},url("${imageSettings.hero}"),#f7bfd5`:'';mascot.src=imageSettings.mascot||imageDefaults.mascot;floating.src=imageSettings.floatingMascot||imageDefaults.floatingMascot;document.body.style.backgroundImage=imageSettings.background?`linear-gradient(#fff5fae8,#fff5fae8),url("${imageSettings.background}")`:'';document.body.style.backgroundAttachment=imageSettings.background?'fixed':'';footer.style.backgroundImage=imageSettings.footer?`linear-gradient(#fff5fae8,#fff5fae8),url("${imageSettings.footer}")`:''}
+function imageUrl(value,fallback=''){const v=typeof value==='string'?value.trim():'';return v||fallback}
+function applyImageSettings(){
+ const hero=$('heroFrame'),mascot=$('makiMascot'),floating=$('floatingMakiImage'),footer=$('siteFooter');
+ const overlay='linear-gradient(90deg,rgba(255,245,250,.04),rgba(255,245,250,.86))';
+ const heroUrl=imageUrl(imageSettings.hero,imageDefaults.hero);
+ // لا نضع لوناً كطبقة داخل background-image؛ اللون له خاصية مستقلة.
+ hero.style.backgroundColor='#f7bfd5';
+ hero.style.backgroundImage=heroUrl?`${overlay},url(${JSON.stringify(heroUrl)})`:'';
+ hero.style.backgroundPosition='center 35%';hero.style.backgroundSize='cover';hero.style.backgroundRepeat='no-repeat';
+ mascot.src=imageUrl(imageSettings.mascot,imageDefaults.mascot);
+ floating.src=imageUrl(imageSettings.floatingMascot,imageDefaults.floatingMascot);
+ const bg=imageUrl(imageSettings.background);
+ document.body.style.backgroundImage=bg?`linear-gradient(rgba(255,245,250,.91),rgba(255,245,250,.91)),url(${JSON.stringify(bg)})`:'';
+ document.body.style.backgroundAttachment=bg?'fixed':'';
+ const foot=imageUrl(imageSettings.footer);
+ footer.style.backgroundImage=foot?`linear-gradient(rgba(255,245,250,.91),rgba(255,245,250,.91)),url(${JSON.stringify(foot)})`:'';
+ footer.style.backgroundSize='cover';footer.style.backgroundPosition='center';
+}
+// إذا فشل رابط صورة مخصصة، نرجع للصورة الافتراضية بدل ظهور صورة مكسورة.
+function addImageFallback(id,key){const img=$(id);if(!img)return;img.addEventListener('error',()=>{const fallback=imageDefaults[key];if(fallback&&img.dataset.fallbackTried!=='1'&&img.getAttribute('src')!==fallback){img.dataset.fallbackTried='1';img.src=fallback}else{img.style.visibility='hidden'} });img.addEventListener('load',()=>{img.style.visibility='visible';img.dataset.fallbackTried=''});}
+addImageFallback('makiMascot','mascot');addImageFallback('floatingMakiImage','floatingMascot');
 async function saveSharedImageSettings(){const{error}=await db.from('site_settings').upsert({key:IMAGE_SETTINGS_KEY,value:imageSettings,updated_at:new Date().toISOString()},{onConflict:'key'});if(error)throw error}
 async function installSiteImage(key){if(!isAdmin())return;const file=$('file-'+key).files[0];if(!file)return status('imageAdminStatus','اختاري صورة أولاً.');status('imageAdminStatus','جاري رفع الصورة...');try{imageSettings[key]=await uploadFile(file);await saveSharedImageSettings();applyImageSettings();status('imageAdminStatus','تم تركيب الصورة وحفظها للجميع.')}catch(e){status('imageAdminStatus','تعذر الحفظ: '+e.message)}}
 async function resetSiteImage(key){if(!isAdmin())return;const old=imageSettings[key];delete imageSettings[key];try{await saveSharedImageSettings();applyImageSettings();status('imageAdminStatus','تمت إعادة الصورة الافتراضية.')}catch(e){if(old)imageSettings[key]=old;status('imageAdminStatus',e.message)}}
