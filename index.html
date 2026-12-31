@@ -48,6 +48,7 @@ body.private-view main>.reading-corner,body.private-view #favorites,body.private
 <p class="tiny">اختاري حساباً موجوداً واكتبي اسم الفريق لمنحه صلاحية إدارة أعماله فقط. اتركي الاسم فارغاً لسحب الصلاحية.</p>
 <select id="teamAccount" class="field"></select><input id="teamName" class="field" placeholder="اسم الفريق">
 <button id="teamAssign" class="main-btn">حفظ صلاحية الحساب</button>
+<h3>إنهاء التحالف</h3><p class="tiny">يسحب صلاحيات جميع أعضاء الفريق وتعود أعماله لإدارتج، بدون حذف أي مانهوا أو فصل.</p><select id="endTeamName" class="field"></select><button id="endTeamBtn" class="soft-btn">إنهاء الفريق</button>
 <h3>ربط عمل موجود بفريق</h3>
 <select id="teamLinkWork" class="field"></select><input id="teamLinkName" class="field" placeholder="اسم الفريق نفسه، أو اتركيه فارغاً لفك الربط">
 <button id="teamLink" class="main-btn">حفظ ربط العمل</button>
@@ -60,7 +61,7 @@ body.private-view main>.reading-corner,body.private-view #favorites,body.private
 <button id="teamNew" class="soft-btn">عمل جديد</button>
 <input id="teamTitle" class="field" placeholder="اسم المانهوا">
 <select id="teamStatus" class="field"><option value="ongoing">مستمرة</option><option value="completed">مكتملة</option><option value="hiatus">متوقفة مؤقتاً</option></select>
-<input id="teamCategory" class="field" placeholder="التصنيفات">
+<label>التصنيفات (يمكن اختيار أكثر من تصنيف)</label><select id="teamCategory" class="field" multiple size="7"></select>
 <textarea id="teamDesc" class="field" placeholder="وصف المانهوا"></textarea>
 <label class="tiny">صورة الغلاف (اختياري عند التعديل)</label><input id="teamCover" class="field" type="file" accept="image/*">
 <button id="teamSaveWork" class="main-btn">حفظ المانهوا</button>
@@ -169,7 +170,7 @@ const colorDefaults={bg:'#f4f1f7',panel:'#ffffff',panel2:'#e8e1ee',red:'#804665'
 const imageLabels={hero:'صورة الواجهة',mascot:'شخصية ركن القراءة',floatingMascot:'ماكي العائمة',background:'خلفية الموقع',footer:'صورة التذييل'};
 const colorLabels={bg:'لون الخلفية',panel:'لون البطاقات',panel2:'لون البطاقات الفاتح',red:'اللون الأساسي للأزرار',bright:'اللون الثانوي',pink:'لون التمييز',line:'لون الحدود',white:'لون النص',muted:'لون النص الثانوي',soft:'لون المساحات الفاتحة'};
 let imageSettings={},colorSettings={};
-function initControls(){$('filters').innerHTML=['الكل',...cats].map((c,i)=>`<button class="filter ${i===0?'active':''}" data-filter="${safe(c)}">${safe(c)}</button>`).join('');$('newCategories').innerHTML=cats.map(c=>`<option>${safe(c)}</option>`).join('');$('imageControls').innerHTML=Object.entries(imageLabels).map(([k,l])=>`<div><label>${l}</label><input class="field" id="file-${k}" type="file" accept="image/*"><button class="main-btn" data-install-image="${k}">تركيب الصورة</button> <button class="soft-btn" data-reset-image="${k}">افتراضي</button></div>`).join('');$('colorControls').innerHTML=Object.entries(colorLabels).map(([k,l])=>`<label class="color-item">${l}<input type="color" id="color-${k}" value="${colorDefaults[k]}"></label>`).join('');document.querySelectorAll('[id^="color-"]').forEach(i=>i.oninput=()=>applyColors(readColors()));const b=document.createElement('button');b.className='soft-btn';b.id='ownerClaim';b.textContent='تثبيت تاج المالكة على حسابي';b.hidden=true;b.onclick=claimOwner;$('management').appendChild(b)}
+function initControls(){$('filters').innerHTML=['الكل',...cats].map((c,i)=>`<button class="filter ${i===0?'active':''}" data-filter="${safe(c)}">${safe(c)}</button>`).join('');$('teamCategory').innerHTML=cats.map(c=>`<option>${safe(c)}</option>`).join('');$('newCategories').innerHTML=cats.map(c=>`<option>${safe(c)}</option>`).join('');$('imageControls').innerHTML=Object.entries(imageLabels).map(([k,l])=>`<div><label>${l}</label><input class="field" id="file-${k}" type="file" accept="image/*"><button class="main-btn" data-install-image="${k}">تركيب الصورة</button> <button class="soft-btn" data-reset-image="${k}">افتراضي</button></div>`).join('');$('colorControls').innerHTML=Object.entries(colorLabels).map(([k,l])=>`<label class="color-item">${l}<input type="color" id="color-${k}" value="${colorDefaults[k]}"></label>`).join('');document.querySelectorAll('[id^="color-"]').forEach(i=>i.oninput=()=>applyColors(readColors()));const b=document.createElement('button');b.className='soft-btn';b.id='ownerClaim';b.textContent='تثبيت تاج المالكة على حسابي';b.hidden=true;b.onclick=claimOwner;$('management').appendChild(b)}
 function readColors(){return Object.fromEntries(Object.keys(colorDefaults).map(k=>[k,$('color-'+k).value]))}
 function applyColors(colors){const previousPalette={"bg": "#171820", "panel": "#24242f", "panel2": "#34303e", "red": "#93485f", "bright": "#b36b80", "pink": "#9c829c", "line": "#514654", "white": "#f0e8ed", "muted": "#b9abb7", "soft": "#20212a"};if(colors&&Object.keys(previousPalette).every(k=>!colors[k]||colors[k].toLowerCase()===previousPalette[k]))colors={};const oldPalette={bg:'#fff5fa',panel:'#fff0f6',panel2:'#ffe5ef',red:'#d94c83',bright:'#ec75a5',pink:'#f49abb',line:'#f2bfd3',white:'#71334f',muted:'#a66c85',soft:'#fffafd'};if(colors&&Object.keys(oldPalette).every(k=>!colors[k]||colors[k].toLowerCase()===oldPalette[k]))colors={};for(const [k,f] of Object.entries(colorDefaults)){const v=colors?.[k]||f;if(/^#[0-9a-f]{6}$/i.test(v)){document.documentElement.style.setProperty('--'+k,v);$('color-'+k).value=v}}}
 async function readSetting(k){const{data,error}=await db.from('site_settings').select('value').eq('key',k).maybeSingle();if(error){console.warn(error);return {}}try{return typeof data?.value==='string'?JSON.parse(data.value):data?.value||{}}catch{return {}}}
@@ -238,6 +239,7 @@ async function refreshTeams(){
  teamLinks=await teamRPC('maki_team_list')||[];
  if(isAdmin()){
  teamAccounts=await teamRPC('maki_accounts')||[];
+ $('endTeamName').innerHTML=teamOption('','اختاري الفريق')+[...new Set([...teamAccounts.map(a=>a.team),...teamLinks.map(l=>l.team)].filter(Boolean))].map(t=>teamOption(t,t)).join('');
  $('teamAccount').innerHTML=teamAccounts.map(a=>teamOption(a.id,a.name+(a.team?' — '+a.team:''))).join('');
  $('teamLinkWork').innerHTML=manga.map(m=>teamOption(m.id,m.title)).join('');
  const logs=await teamRPC('maki_logs')||[];
@@ -251,7 +253,7 @@ async function refreshTeams(){
 function fillTeamWork(){
  const m=manga.find(m=>String(m.id)===$('teamWork').value);
  $('teamTitle').value=m?.title||'';$('teamStatus').value=normalizeStatus(m?.status);
- $('teamCategory').value=m?.category||'';$('teamDesc').value=m?.description||'';$('teamCover').value='';
+ [...$('teamCategory').options].forEach(o=>o.selected=!!m&&categoriesOf(m).includes(o.value));$('teamDesc').value=m?.description||'';$('teamCover').value='';
  fillTeamChapters();
 }
 function fillTeamChapters(){
@@ -259,6 +261,7 @@ function fillTeamChapters(){
  $('teamChapter').innerHTML=teamOption('','فصل جديد')+chapters.filter(c=>String(c.mangaId)===id).map(c=>teamOption(c.id,c.title)).join('');
  $('teamChapterTitle').value='';$('teamPages').value='';
 }
+$('endTeamBtn').onclick=async()=>{const t=$('endTeamName').value;if(!t)return teamMsg('اختاري الفريق أولاً');if(!confirm('إنهاء فريق '+t+' وسحب صلاحياته؟ تبقى أعماله وفصوله تحت إدارتج.'))return;try{await teamRPC('maki_end_team',{p_team:t});await refreshTeams();teamMsg('تم إنهاء الفريق وبقيت أعماله تحت إدارتج.')}catch(e){teamMsg(e.message)}};
 $('teamAccount').onchange=()=>{$('teamName').value=teamAccounts.find(a=>a.id===$('teamAccount').value)?.team||''};
 $('teamAssign').onclick=async()=>{try{await teamRPC('maki_assign',{p_user:$('teamAccount').value,p_team:$('teamName').value.trim()});await refreshTeams();teamMsg('تم حفظ صلاحية الحساب.')}catch(e){teamMsg(e.message)}};
 $('teamLink').onclick=async()=>{try{await teamRPC('maki_link_work',{p_id:$('teamLinkWork').value,p_team:$('teamLinkName').value.trim()});await refreshTeams();teamMsg('تم حفظ ربط العمل.')}catch(e){teamMsg(e.message)}};
@@ -268,7 +271,7 @@ $('teamSaveWork').onclick=async()=>{const b=$('teamSaveWork');b.disabled=true;tr
  const id=$('teamWork').value||null,title=$('teamTitle').value.trim();if(!title)throw Error('اكتبي اسم المانهوا');
  const old=manga.find(m=>String(m.id)===id),f=$('teamCover').files[0];teamMsg('جاري الحفظ...');
  const cover=f?await uploadFile(f):old?.cover||'';
- const saved=await teamRPC('maki_team_save',{p_kind:'work',p_id:id,p_data:{title,status:$('teamStatus').value,category:$('teamCategory').value.trim()||'عام',cover_url:cover,description:$('teamDesc').value.trim()}});
+ const saved=await teamRPC('maki_team_save',{p_kind:'work',p_id:id,p_data:{title,status:$('teamStatus').value,category:[...$('teamCategory').selectedOptions].map(o=>o.value).join(', ')||'عام',cover_url:cover,description:$('teamDesc').value.trim()}});
  await loadManga();await refreshTeams();$('teamWork').value=String(saved);fillTeamWork();teamMsg('تم حفظ المانهوا.');
  }catch(e){teamMsg('تعذر الحفظ: '+e.message)}finally{b.disabled=false}};
 $('teamSaveChapter').onclick=async()=>{const b=$('teamSaveChapter');b.disabled=true;try{
