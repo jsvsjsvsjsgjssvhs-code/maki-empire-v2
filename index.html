@@ -33,11 +33,45 @@ body.private-view main>.reading-corner,body.private-view #favorites,body.private
 <section class="section" id="popularSection"><div class="section-title"><h2>✦ أشهر الأعمال</h2></div><div id="popularGrid" class="popular-strip"></div></section><section class="section" id="updates"><div class="section-title"><h2>آخر التحديثات</h2><small>الفصول الجديدة أولاً</small></div><div class="chapter-list" id="chapterList"></div></section><section class="feature-box" id="featuredSection"><h3>✿ أعمالنا المميزة</h3><div id="featuredGrid" class="manga-grid"></div></section><section class="section" id="library"><div class="section-title"><h2>المكتبة</h2><small>جميع الأعمال</small></div><div class="manga-grid" id="mangaGrid"></div></section><section class="section" id="favorites" hidden><div class="section-title"><h2>♥ مفضلتي</h2></div><div class="manga-grid" id="favoritesGrid"></div></section><section class="section" id="history" hidden><div class="section-title"><h2>سجل القراءة</h2></div><div class="chapter-list" id="historyList"></div></section><section class="section" id="notifications" hidden><div class="section-title"><h2>إشعاراتج</h2></div><div class="chapter-list" id="notificationsList"></div></section><section class="section" id="about"><div class="about-box"><h2>ماكي الإمبراطورية ♛</h2><p>هنا تجتمع الحكايات والعوالم المختلفة. اختاري قصتج، وابدئي رحلتج بين صفحات المانهوا.</p></div></section>
 <section class="section" id="memberRoom" hidden><div class="private-back"><button class="soft-btn" data-action="private-home">← الرئيسية</button></div><div class="room-panel"><div class="room-head" id="roomHead"></div><div id="roomStats" class="panel"></div><div id="roomProfile" class="panel" hidden><h3>تخصيص غرفتي ♡</h3><label>الصورة الشخصية</label><input class="field" type="file" accept="image/*" id="roomAvatarFile"><label>اسم العرض</label><input class="field" id="roomDisplayName" maxlength="60"><label>بنر الحساب</label><input class="field" type="file" accept="image/*" id="roomBannerFile"><div id="bannerChoices"></div><button class="main-btn" id="saveRoomProfile">حفظ التغييرات</button><p id="roomProfileStatus" class="status"></p></div><div class="list-tabs" id="listTabs"></div><div class="chapter-list" id="roomHistory" hidden></div><div class="manga-grid" id="roomGrid" style="margin-top:16px"></div></div></section>
 <section class="section" id="mangaDetails" hidden><div class="back-row"><button class="soft-btn" id="backToLibrary">← الرجوع للمكتبة</button></div><div id="detailsContent"></div></section>
-<section class="section" id="management" hidden><div class="private-back"><button class="soft-btn" data-action="private-home">← الرئيسية</button></div><div class="section-title"><h2>غرفة إدارة الإمبراطورية</h2></div><div class="panel"><div class="admin-tabs"><button class="soft-btn admin-tab active" data-admin-tab="chaptersAdmin">إضافة / دمج فصل</button><button class="soft-btn admin-tab" data-admin-tab="mangaAdmin">إدارة المانهوا</button><button class="soft-btn admin-tab" data-admin-tab="imagesAdmin">مركز الصور</button></div>
+<section class="section" id="management" hidden><div class="private-back"><button class="soft-btn" data-action="private-home">← الرئيسية</button></div><div class="section-title"><h2>غرفة إدارة الإمبراطورية</h2></div><div class="panel"><div class="admin-tabs"><button class="soft-btn admin-tab active" data-admin-tab="chaptersAdmin">إضافة / دمج فصل</button><button class="soft-btn admin-tab" data-admin-tab="mangaAdmin">إدارة المانهوا</button><button class="soft-btn admin-tab" data-admin-tab="imagesAdmin">مركز الصور</button><button class="soft-btn" id="openTeamsAdmin">إدارة الفرق والحلفاء</button></div>
 <div id="chaptersAdmin" class="admin-pane"><div class="admin-grid"><div><h3 id="mangaFormTitle">إضافة مانهوا</h3><input class="field" id="newTitle" placeholder="اسم المانهوا"><label class="tiny" for="newStatus">حالة المانهوا</label><select class="field" id="newStatus"><option value="ongoing">مستمرة</option><option value="completed">مكتملة</option><option value="hiatus">متوقفة مؤقتاً</option></select><label class="tiny">التصنيفات (يمكن اختيار أكثر من تصنيف)</label><select class="field" id="newCategories" multiple size="7"></select><input class="field" id="newCustomCategory" placeholder="تصنيف إضافي (اختياري)"><label class="tiny">صورة الغلاف</label><input class="field" id="newCoverFile" type="file" accept="image/*"><textarea class="field" id="newDescription" placeholder="وصف المانهوا"></textarea><button class="main-btn" id="saveMangaBtn">إضافة المانهوا</button><button class="soft-btn" id="cancelMangaEdit" hidden>إلغاء التعديل</button></div>
 <div><h3 id="chapterFormTitle">إضافة فصل</h3><select class="field" id="chapterManga"></select><input class="field" id="chapterTitle" placeholder="عنوان الفصل"><label class="tiny">صور صفحات الفصل</label><input class="field" id="chapterFiles" type="file" accept="image/*" multiple><p class="tiny">لدمج الصور: اختاري من صورة إلى خمس صور، وسيتم جمعها عمودياً.</p><input class="field" id="mergeFiles" type="file" accept="image/*" multiple><button class="soft-btn" id="mergeUploadBtn">دمج الصور المختارة وإضافتها للرفع</button><p class="tiny" id="mergeStatus"></p><button class="main-btn" id="saveChapterBtn">إضافة الفصل</button><button class="soft-btn" id="cancelChapterEdit" hidden>إلغاء التعديل</button></div></div><p class="status" id="adminStatus"></p></div>
 <div id="mangaAdmin" class="admin-pane" hidden><h3>إدارة المانهوا</h3><div class="admin-list" id="adminMangaList"></div><hr><h3>إدارة الفصول</h3><div class="admin-list" id="adminChapterList"></div></div>
 <div id="imagesAdmin" class="admin-pane" hidden><h3>مركز الصور وتخصيص الواجهة</h3><div class="admin-grid" id="imageControls"></div><div class="panel"><h3>🎨 تغيير ألوان الموقع</h3><p class="tiny">اختاري الألوان واضغطي حفظ حتى تنطبق على الجميع.</p><div class="color-settings" id="colorControls"></div><div class="card-actions"><button class="main-btn" id="saveColorsBtn">حفظ الألوان للجميع</button><button class="soft-btn" id="resetColorsBtn">استعادة الألوان الأصلية</button></div><p class="status" id="colorStatus"></p></div><p class="status" id="imageAdminStatus"></p></div></div></section>
+
+<!-- Team management: separate scoped workspace -->
+<section id="teamWorkspace" class="section" hidden>
+<div class="private-back"><button class="soft-btn" id="teamBack">← الرئيسية</button></div>
+<div class="panel"><h2>إدارة الفرق والتحالفات</h2>
+<div id="teamAdminControls" hidden>
+<h3>الحسابات وصلاحيات الفرق</h3>
+<p class="tiny">اختاري حساباً موجوداً واكتبي اسم الفريق لمنحه صلاحية إدارة أعماله فقط. اتركي الاسم فارغاً لسحب الصلاحية.</p>
+<select id="teamAccount" class="field"></select><input id="teamName" class="field" placeholder="اسم الفريق">
+<button id="teamAssign" class="main-btn">حفظ صلاحية الحساب</button>
+<h3>ربط عمل موجود بفريق</h3>
+<select id="teamLinkWork" class="field"></select><input id="teamLinkName" class="field" placeholder="اسم الفريق نفسه، أو اتركيه فارغاً لفك الربط">
+<button id="teamLink" class="main-btn">حفظ ربط العمل</button>
+<h3>سجل التعديلات</h3><div id="teamLogs" class="admin-list"></div>
+</div>
+<div id="teamEditor" hidden>
+<h3 id="teamHeading">أعمال الفريق</h3>
+<p class="tiny">تظهر هنا أعمال الفريق المرتبط بحسابك فقط.</p>
+<select id="teamWork" class="field"></select>
+<button id="teamNew" class="soft-btn">عمل جديد</button>
+<input id="teamTitle" class="field" placeholder="اسم المانهوا">
+<select id="teamStatus" class="field"><option value="ongoing">مستمرة</option><option value="completed">مكتملة</option><option value="hiatus">متوقفة مؤقتاً</option></select>
+<input id="teamCategory" class="field" placeholder="التصنيفات">
+<textarea id="teamDesc" class="field" placeholder="وصف المانهوا"></textarea>
+<label class="tiny">صورة الغلاف (اختياري عند التعديل)</label><input id="teamCover" class="field" type="file" accept="image/*">
+<button id="teamSaveWork" class="main-btn">حفظ المانهوا</button>
+<hr><h3>الفصول</h3><select id="teamChapter" class="field"></select>
+<input id="teamChapterTitle" class="field" placeholder="عنوان الفصل">
+<input id="teamPages" class="field" type="file" accept="image/*" multiple>
+<p class="tiny">عند تعديل فصل، تضاف الصور الجديدة إلى صفحاته الموجودة.</p>
+<button id="teamSaveChapter" class="main-btn">حفظ الفصل</button>
+</div>
+<p id="teamMessage" class="status"></p></div></section>
+
 <section class="reader" id="reader"><div class="reader-controls"><button class="soft-btn" id="backToDetails">تفاصيل المانهوا</button><button class="soft-btn" id="prevChapter">الفصل السابق</button><button class="soft-btn" id="closeReader">إغلاق الفصل</button><button class="soft-btn" id="nextChapter">الفصل التالي</button></div><h2 id="readerTitle"></h2><div class="reader-pages" id="readerImages"></div><div class="reader-controls"><button class="soft-btn" id="backToDetailsBottom">تفاصيل المانهوا</button><button class="soft-btn" id="prevChapterBottom">الفصل السابق</button><button class="soft-btn" id="nextChapterBottom">الفصل التالي</button></div></section></main>
 <div id="floatingMaki"><div class="maki-bubble">هلا! تعالي نقرأ سوه ♡ !</div><img id="floatingMakiImage" src="maki-floating.png" alt="ماكي العائمة"></div><footer id="siteFooter"><div class="logo">♛ ماكي <span>الإمبراطورية</span></div><p>كل حكاية تترك أثراً... وكل فصل يفتح عالماً جديداً.</p><p>© ماكي الإمبراطورية</p></footer>
 <div id="accountMenu" class="account-menu" hidden><button class="soft-btn" data-action="room">غرفتي الخاصة</button><button class="soft-btn" data-action="my-list">قائمتي</button><button class="soft-btn" data-action="notifications">الإشعارات</button><button class="soft-btn" id="menuSignOut">تسجيل الخروج</button><button class="soft-btn" id="closeMenu">إغلاق</button></div>
@@ -70,7 +104,7 @@ async function loadUser(){const {data,error}=await db.auth.getSession();if(error
 async function signUp(){const email=$('email').value.trim(),password=$('password').value;if(!email||password.length<8)return status('accountStatus','أدخلي بريد صحيح وكلمة مرور من 8 أحرف على الأقل.');status('accountStatus','جاري إنشاء الحساب...');const{data,error}=await db.auth.signUp({email,password});if(error)return status('accountStatus',error.message);currentUser=data.session?.user||null;updateAccountUI();status('accountStatus',data.session?'تم إنشاء الحساب وتسجيل الدخول.':'تم إنشاء الحساب. افتحي رسالة تأكيد البريد ثم سجّلي الدخول.');if(currentUser){closeAccount();await refreshPersonal()}}
 async function signIn(){const email=$('email').value.trim(),password=$('password').value;if(!email||!password)return status('accountStatus','أدخلي البريد وكلمة المرور.');status('accountStatus','جاري تسجيل الدخول...');const{data,error}=await db.auth.signInWithPassword({email,password});if(error)return status('accountStatus',error.message);currentUser=data.session?.user||data.user;updateAccountUI();closeAccount();await refreshPersonal()}
 async function signOut(){const{error}=await db.auth.signOut();if(error)return status('accountStatus',error.message);currentUser=null;updateAccountUI();closeAccount();backToLibrary(false);renderManga()}
-function hidePages(){document.body.classList.remove('private-view');['library','updates','featuredSection','popularSection','mangaDetails','memberRoom','management'].forEach(id=>$(id).hidden=true)}
+function hidePages(){document.body.classList.remove('private-view');['library','updates','featuredSection','popularSection','mangaDetails','memberRoom','management','teamWorkspace'].forEach(id=>$(id).hidden=true)}
 function backToLibrary(scroll=true){hidePages();['library','updates','featuredSection','popularSection'].forEach(id=>$(id).hidden=false);if(scroll)$('library').scrollIntoView({behavior:'smooth'})}
 function openAdmin(){ $('accountMenu').hidden=true;if(!isAdmin())return;hidePages();document.body.classList.add('private-view');$('management').hidden=false;showAdminTab('chaptersAdmin');renderAdminLists();$('management').scrollIntoView({behavior:'smooth'})}
 function showAdminTab(id){document.querySelectorAll('.admin-pane').forEach(p=>p.hidden=p.id!==id);document.querySelectorAll('.admin-tab').forEach(b=>b.classList.toggle('active',b.dataset.adminTab===id))}
@@ -179,5 +213,77 @@ applyColors=function(colors){originalApplyColors(colors);Object.keys(colorLabels
 let started=false;
 db.auth.onAuthStateChange((event,session)=>{const prev=currentUser?.id||null;currentUser=session?.user||null;if(event==='USER_UPDATED'){if(currentUser)$('accountNav').innerHTML=profileAvatar()+' ▾';return}if(prev!==(currentUser?.id||null)){updateAccountUI();if(started&&currentUser)setTimeout(()=>{refreshPersonal();loadOwner()},0);if(!currentUser&&started){backToLibrary(false);renderManga()}}});
 async function start(){[imageSettings,colorSettings]=await Promise.all([readSetting('image_settings'),readSetting('color_settings')]);applyColors(colorSettings);applyImageSettings();await loadUser();await loadOwner();await loadManga();await loadChapters();started=true;if(currentUser)await refreshPersonal();else renderManga()}
-start().catch(console.error);
+
+// Team access is checked again in Supabase RPC; no admin role is granted.
+let myTeam=null, teamLinks=[], teamAccounts=[], teamEditing=null;
+async function teamRPC(name,args={}){const {data,error}=await db.rpc(name,args);if(error)throw error;return data}
+function teamMsg(m){$('teamMessage').textContent=m}
+function teamOption(v,t){return `<option value="${safe(v)}">${safe(t)}</option>`}
+async function refreshTeamAccess(){
+ const uid=currentUser?.id;
+ try{const t=uid?await teamRPC('maki_my_team'):null;if(uid!==currentUser?.id)return;myTeam=t||null;
+ let b=$('teamNav');if(!b){b=document.createElement('button');b.id='teamNav';b.className='soft-btn';b.textContent='إدارة فريقي';$('adminNav').after(b);b.onclick=openTeams}
+ b.hidden=!myTeam||isAdmin();
+ }catch(e){console.warn('Team access',e);myTeam=null;if($('teamNav'))$('teamNav').hidden=true}
+}
+async function openTeams(){
+ if(!currentUser)return;
+ await refreshTeamAccess();if(!isAdmin()&&!myTeam)return;
+ $('accountMenu').hidden=true;hidePages();document.body.classList.add('private-view');$('teamWorkspace').hidden=false;
+ $('teamAdminControls').hidden=!isAdmin();$('teamEditor').hidden=!myTeam;
+ teamMsg('');try{await refreshTeams();}catch(e){teamMsg('تعذر التحميل: '+e.message)}
+ $('teamWorkspace').scrollIntoView({behavior:'smooth'});
+}
+async function refreshTeams(){
+ teamLinks=await teamRPC('maki_team_list')||[];
+ if(isAdmin()){
+ teamAccounts=await teamRPC('maki_accounts')||[];
+ $('teamAccount').innerHTML=teamAccounts.map(a=>teamOption(a.id,a.name+(a.team?' — '+a.team:''))).join('');
+ $('teamLinkWork').innerHTML=manga.map(m=>teamOption(m.id,m.title)).join('');
+ const logs=await teamRPC('maki_logs')||[];
+ $('teamLogs').innerHTML=logs.map(l=>`<div class="comment-head">${avatar(l.avatar,l.name,false,l.actor)} <strong>${safe(l.name)}</strong> <small>${safe(l.action)} #${safe(l.target)} · ${safe(dateText(l.at))}</small></div>`).join('')||empty('لا توجد تعديلات بعد.');
+ }
+ if(myTeam){$('teamHeading').textContent='أعمال فريق '+myTeam;const old=$('teamWork').value;
+ $('teamWork').innerHTML=teamOption('','عمل جديد')+manga.filter(m=>teamLinks.some(l=>String(l.manhwa_id)===String(m.id)&&l.team===myTeam)).map(m=>teamOption(m.id,m.title)).join('');
+ if([...$('teamWork').options].some(o=>o.value===old))$('teamWork').value=old;
+ fillTeamWork();}
+}
+function fillTeamWork(){
+ const m=manga.find(m=>String(m.id)===$('teamWork').value);
+ $('teamTitle').value=m?.title||'';$('teamStatus').value=normalizeStatus(m?.status);
+ $('teamCategory').value=m?.category||'';$('teamDesc').value=m?.description||'';$('teamCover').value='';
+ fillTeamChapters();
+}
+function fillTeamChapters(){
+ const id=$('teamWork').value;
+ $('teamChapter').innerHTML=teamOption('','فصل جديد')+chapters.filter(c=>String(c.mangaId)===id).map(c=>teamOption(c.id,c.title)).join('');
+ $('teamChapterTitle').value='';$('teamPages').value='';
+}
+$('teamAccount').onchange=()=>{$('teamName').value=teamAccounts.find(a=>a.id===$('teamAccount').value)?.team||''};
+$('teamAssign').onclick=async()=>{try{await teamRPC('maki_assign',{p_user:$('teamAccount').value,p_team:$('teamName').value.trim()});await refreshTeams();teamMsg('تم حفظ صلاحية الحساب.')}catch(e){teamMsg(e.message)}};
+$('teamLink').onclick=async()=>{try{await teamRPC('maki_link_work',{p_id:$('teamLinkWork').value,p_team:$('teamLinkName').value.trim()});await refreshTeams();teamMsg('تم حفظ ربط العمل.')}catch(e){teamMsg(e.message)}};
+$('teamWork').onchange=fillTeamWork;$('teamNew').onclick=()=>{$('teamWork').value='';fillTeamWork()};
+$('teamChapter').onchange=()=>{const c=chapters.find(c=>String(c.id)===$('teamChapter').value);$('teamChapterTitle').value=c?.title||'';$('teamPages').value=''};
+$('teamSaveWork').onclick=async()=>{const b=$('teamSaveWork');b.disabled=true;try{
+ const id=$('teamWork').value||null,title=$('teamTitle').value.trim();if(!title)throw Error('اكتبي اسم المانهوا');
+ const old=manga.find(m=>String(m.id)===id),f=$('teamCover').files[0];teamMsg('جاري الحفظ...');
+ const cover=f?await uploadFile(f):old?.cover||'';
+ const saved=await teamRPC('maki_team_save',{p_kind:'work',p_id:id,p_data:{title,status:$('teamStatus').value,category:$('teamCategory').value.trim()||'عام',cover_url:cover,description:$('teamDesc').value.trim()}});
+ await loadManga();await refreshTeams();$('teamWork').value=String(saved);fillTeamWork();teamMsg('تم حفظ المانهوا.');
+ }catch(e){teamMsg('تعذر الحفظ: '+e.message)}finally{b.disabled=false}};
+$('teamSaveChapter').onclick=async()=>{const b=$('teamSaveChapter');b.disabled=true;try{
+ const mid=$('teamWork').value,id=$('teamChapter').value||null,title=$('teamChapterTitle').value.trim();
+ if(!mid||!title)throw Error('اختاري العمل واكتبي عنوان الفصل');
+ const old=chapters.find(c=>String(c.id)===id),files=[...$('teamPages').files];if(!id&&!files.length)throw Error('اختاري صور الفصل');
+ teamMsg('جاري رفع الصفحات...');const pages=old?[...old.pages]:[];for(const f of files)pages.push(await uploadFile(f));
+ await teamRPC('maki_team_save',{p_kind:'chapter',p_id:id,p_data:{manhwa_id:mid,title,pages}});
+ await loadChapters();fillTeamChapters();teamMsg('تم حفظ الفصل.');
+ }catch(e){teamMsg('تعذر الحفظ: '+e.message)}finally{b.disabled=false}};
+$('openTeamsAdmin').onclick=openTeams;
+$('teamBack').onclick=()=>{ $('teamWorkspace').hidden=true;homeSection('library') };
+
+// Refresh the scoped team button after login/logout and initial session load.
+db.auth.onAuthStateChange(()=>{setTimeout(refreshTeamAccess,0)});
+start().then(refreshTeamAccess).catch(console.error);
+
 </script></body></html>
