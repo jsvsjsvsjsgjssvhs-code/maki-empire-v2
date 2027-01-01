@@ -111,7 +111,7 @@ function openAdmin(){ $('accountMenu').hidden=true;if(!isAdmin())return;hidePage
 function showAdminTab(id){document.querySelectorAll('.admin-pane').forEach(p=>p.hidden=p.id!==id);document.querySelectorAll('.admin-tab').forEach(b=>b.classList.toggle('active',b.dataset.adminTab===id))}
 function statsHTML(m){const k=String(m.id),r=ratingStats[k]||{sum:0,count:0};return `<div class="stats"><span>👁 ${viewCounts[k]||0}</span><span>⭐ ${r.count?(r.sum/r.count).toFixed(1):'0.0'} (${r.count})</span><span>💬 ${commentCounts[k]||0}</span></div>`}
 function stateHTML(id){const k=String(id);return `<div class="status-picker">${stateTypes.map(([type,label,color])=>`<button class="state-btn ${(type==='favorite'?favorites.has(k):lists[k]===type)?'active':''}" style="--state:${color}" data-action="state" data-type="${type}" data-id="${safe(id)}">${label}</button>`).join('')}</div>`}
-function card(m){const recent=recentFor(m.id);return `<article class="manga-card"><div class="cover" data-open-manga="${safe(m.id)}">${m.cover?`<img src="${safe(m.cover)}" alt="${safe(m.title)}" loading="lazy" onerror="this.style.display='none'">`:'<div class="cover-empty">✿</div>'}${statusBadge(m)}</div><div class="card-info"><h3><a href="#" data-open-manga="${safe(m.id)}">${safe(m.title)}</a></h3><div class="card-tags">${categoriesOf(m).map(c=>`<span class="badge">${safe(c)}</span>`).join('')}</div>${statsHTML(m)}<div class="card-recent">${recent.length?`<div class="recent-label">آخر الفصول</div>${recent.map(c=>`<button class="soft-btn latest-link" data-action="read" data-id="${safe(c.id)}">${safe(c.title)}</button>`).join('')}`:'<span class="tiny">لا توجد فصول بعد</span>'}</div><div class="card-actions"><button class="main-btn" data-action="show" data-id="${safe(m.id)}">الفصول</button><button class="soft-btn" data-action="state" data-type="favorite" data-id="${safe(m.id)}">${favorites.has(String(m.id))?'♥':'♡'}</button><button class="soft-btn" data-action="follow" data-id="${safe(m.id)}">${follows.has(String(m.id))?'إلغاء المتابعة':'متابعة'}</button></div></div></article>`}
+function card(m){const recent=recentFor(m.id);return `<article class="manga-card"><div class="cover" data-open-manga="${safe(m.id)}">${m.cover?`<img src="${safe(m.cover)}" alt="${safe(m.title)}" loading="lazy" onerror="this.style.display='none'">`:'<div class="cover-empty">✿</div>'}${statusBadge(m)}</div><div class="card-info"><h3><a href="${safe(workURL(m.id).href)}" data-open-manga="${safe(m.id)}">${safe(m.title)}</a></h3><div class="card-tags">${categoriesOf(m).map(c=>`<span class="badge">${safe(c)}</span>`).join('')}</div>${statsHTML(m)}<div class="card-recent">${recent.length?`<div class="recent-label">آخر الفصول</div>${recent.map(c=>`<button class="soft-btn latest-link" data-action="read" data-id="${safe(c.id)}">${safe(c.title)}</button>`).join('')}`:'<span class="tiny">لا توجد فصول بعد</span>'}</div><div class="card-actions"><button class="main-btn" data-action="show" data-id="${safe(m.id)}">الفصول</button><button class="soft-btn" data-action="state" data-type="favorite" data-id="${safe(m.id)}">${favorites.has(String(m.id))?'♥':'♡'}</button><button class="soft-btn" data-action="follow" data-id="${safe(m.id)}">${follows.has(String(m.id))?'إلغاء المتابعة':'متابعة'}</button></div></div></article>`}
 function renderManga(){renderDiscover();const q=key($('searchInput').value),wanted=key(filter),list=manga.filter(m=>{const cs=categoriesOf(m).map(key),title=key(m.title),needle=q.replace(/[^\p{L}\p{N}]/gu,''),cleanTitle=title.replace(/[^\p{L}\p{N}]/gu,'');return(!q||(needle.length>=2&&cleanTitle.includes(needle)))&&(wanted==='الكل'||cs.some(c=>c===wanted||c.includes(wanted)))}),none=empty('ماكو نتائج مطابقة.');const cards=list.length?list.map(card).join(''):none;$('searchResultsSection').hidden=!q;$('categoryResultsSection').hidden=!!q||wanted==='الكل';$('searchResultsGrid').innerHTML=q?cards:'';$('categoryResultsTitle').textContent='مانهوا تصنيف '+filter;$('categoryResultsGrid').innerHTML=!q&&wanted!=='الكل'?cards:'';$('mangaGrid').innerHTML=manga.length?manga.map(card).join(''):empty('ماكو مانهوا حالياً');$('featuredGrid').innerHTML=manga.length?manga.slice(0,4).map(card).join(''):empty('ماكو مانهوا حالياً');if(currentUser){renderFavorites();if(!$('memberRoom').hidden)renderRoom()}}
 async function loadManga(){const{data,error}=await db.from('manhwa').select('*').order('id',{ascending:false});if(error){$('mangaGrid').innerHTML=empty('تعذر تحميل المكتبة.');return}manga=(data||[]).map(normalizeManga);renderManga();renderChapters();fillMangaSelect();renderAdminLists();await loadStats()}
 async function loadChapters(){let res=await db.from('chapters').select('*').order('created_at',{ascending:false,nullsFirst:false});if(res.error)res=await db.from('chapters').select('*').order('id',{ascending:false});if(res.error){$('chapterList').innerHTML=empty('تعذر تحميل الفصول.');return}chapters=(res.data||[]).map(normalizeChapter);renderChapters();renderDiscover();renderAdminLists()}
@@ -287,6 +287,47 @@ $('teamBack').onclick=()=>{ $('teamWorkspace').hidden=true;homeSection('library'
 
 // Refresh the scoped team button after login/logout and initial session load.
 db.auth.onAuthStateChange(()=>{setTimeout(refreshTeamAccess,0)});
-start().then(refreshTeamAccess).catch(console.error);
+
+// Shareable work URLs; retain the existing layout and database.
+function workURL(id){
+ const u=new URL(location.href);
+ u.search='';u.hash='';
+ if(id!==null&&id!==undefined)u.searchParams.set('manga',String(id));
+ return u;
+}
+const originalOpenMangaDetails=openMangaDetails;
+let applyingWorkRoute=false;
+openMangaDetails=async function(id){
+ const m=manga.find(x=>String(x.id)===String(id));if(!m)return;
+ if(!applyingWorkRoute){
+  const u=workURL(id);
+  if(location.href!==u.href)history.pushState({manga:String(id)},'',u);
+ }
+ document.title=m.title+' | ماكي الإمبراطورية';
+ return originalOpenMangaDetails(id);
+};
+const originalBackToLibrary=backToLibrary;
+backToLibrary=function(scroll=true){
+ if(!applyingWorkRoute&&new URL(location.href).searchParams.has('manga')){
+  history.pushState({},'',workURL(null));
+ }
+ document.title='ماكي الإمبراطورية';
+ return originalBackToLibrary(scroll);
+};
+async function applyWorkRoute(){
+ const id=new URL(location.href).searchParams.get('manga');
+ applyingWorkRoute=true;
+ try{
+  if(id&&manga.some(m=>String(m.id)===id)){closeReader();await openMangaDetails(id)}
+  else if(id===null){closeReader();backToLibrary(false)}
+ }finally{applyingWorkRoute=false}
+}
+window.addEventListener('popstate',()=>{if(started)applyWorkRoute().catch(console.error)});
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a[data-open-manga]');
+ if(a&&(!e.defaultPrevented||e.ctrlKey||e.metaKey))a.href=workURL(a.dataset.openManga).href;
+},true);
+start().then(async()=>{await refreshTeamAccess();if(new URL(location.href).searchParams.has('manga'))await applyWorkRoute()}).catch(console.error);
+
 
 </script></body></html>
